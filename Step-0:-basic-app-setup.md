@@ -54,7 +54,7 @@ This function uses `reagent.core/render` to insert our dynamically generated vie
 Also, there is a `say-hello` that plays not role in what we see on the page:
 
     (defn say-hello! "Greets `name`, or the world if no name specified.
-Try and call this function from the ClojureScript REPL."
+    Try and call this function from the ClojureScript REPL."
       [& [name]]
       (print "Hello," (or name "World") "!"))
 
