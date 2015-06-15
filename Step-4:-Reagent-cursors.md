@@ -22,4 +22,4 @@ Reagent cursors are like a view of a small part of an atom; they have the same p
     ;; is equivalent to 
     (swap! state assoc :order-prop :age)
 
-What's nice when dealing with a cursor is that you don't have to know, or care, about the structure of the whole state atom, only the part that's of interest to you at the moment.
+What's nice when dealing with a cursor is that you don't have to know, or care, about the structure of the whole state atom, only the part that's of interest to you at the moment. This enables you to limit the responsibility of your components, and gives you the flexibility to change the structure of the state atom.
