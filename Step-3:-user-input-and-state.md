@@ -34,7 +34,7 @@ In order to implement our search feature, we need to add state to our applicatio
                 :search ""
                 }))
 
-The 'magic' of Reagent atoms is that components that dereference a Reagent atom them know that they must re-render whenever the atom is updated.
+The 'magic' of Reagent atoms is that components that dereference a Reagent atom know that they must re-render whenever the atom is updated.
 
 We'll make a new component that dereferences our state atom, and uses its value to render the list of phones. That's the component that we will mount to the dom.
 
