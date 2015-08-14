@@ -95,8 +95,8 @@ We'll use the [bidi](https://github.com/juxt/bidi) library to convert the URL ha
 
 ;; then we leverage bidi functions to match against this data structure
 (defn url-to-nav [routes path]
-  (let [{:keys [handler params]} (b/match-route routes path)]
-    {:page handler :params params}))
+  (let [{:keys [handler route-params]} (b/match-route routes path)]
+    {:page handler :params route-params}))
 
 (defn nav-to-url [routes {:keys [page params]}]
   (apply b/path-for routes page (->> params seq flatten)))
@@ -116,4 +116,48 @@ We'll use the [bidi](https://github.com/juxt/bidi) library to convert the URL ha
 
 This **bidi**rectional conversion to and from raw strings will allow us to programmatically navigate through our app in terms of data structures, which is quite useful.
 
-Now let's use 
+Now we'll use the Google Closure library to watch and set the URL, thanks to its wrapper to HTML5 History API:
+
+```clojure
+(ns reagent-phonecat.core
+  (:import [goog History])  
+  (:require [reagent.core :as rg]
+            [clojure.string :as str]
+            [ajax.core :as ajx]
+            [bidi.bidi :as b :include-macros true]
+            [goog.events :as events]
+            [goog.history.EventType :as EventType])
+    )
+
+;; [...]
+
+
+(def h (History.))
+
+(defn navigate-to! [routes nav]
+  (.setToken h (nav-to-url routes nav)))
+
+(defn hook-browser-navigation! "Listen to navigation events and dispatches a route change accordingly through secretary."
+  [routes]
+  (doto h
+    (events/listen
+      EventType/NAVIGATE
+      (fn [event]
+        (let [path (.-token event)
+              {:keys [page params] :as nav} (url-to-nav routes path)]
+          (if page
+            (reset! navigational-state nav)
+            (do
+              (.warn js/console (str "No route matches token " path ", redirecting to /phones"))
+              (navigate-to! routes {:page :phones}))
+            ))
+        ))
+    (.setEnabled true)))
+
+[...]
+
+(defn init! []
+  (load-phones! state)
+  (hook-browser-navigation! routes)
+  (mount-root))
+```
