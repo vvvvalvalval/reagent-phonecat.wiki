@@ -34,6 +34,8 @@ While we were at it, we put it in a cursor.
 We define each of our pages with a Reagent component. We'll put what we wrote in the previous step inside a `phones-list-page` component, and we'll make a minimalistic `phone-page` component for the phone page: 
 
 ```clojure
+(require '[bidi.bidi :as b :include-macros true]) 
+
 (defn phones-list-page []
   (let [{:keys [phones search]} @state]
     [:div.container-fluid
@@ -112,4 +114,6 @@ We'll use the [bidi](https://github.com/juxt/bidi) library to convert the URL ha
   )
 ```
 
+This **bidi**rectional conversion to and from raw strings will allow us to programmatically navigate through our app in terms of data structures, which is quite useful.
 
+Now let's use 
