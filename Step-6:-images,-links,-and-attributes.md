@@ -13,5 +13,5 @@ Most of the changes are on the `phone-item` component:
 ```
 
 - As we've already seen, Reagent lets us declare HTML attributes as plain Clojure maps
-- There is also a shorthand notation for CSS classes and ids, e.g `[:div#my-id.my-class]`
+- There is also a shorthand notation for CSS classes, e.g `[:div.my-class]`
 - The link of the phone points to a page that does not exist yet.
