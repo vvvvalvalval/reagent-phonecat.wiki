@@ -154,7 +154,7 @@ Now we'll use the Google Closure library to watch and set the URL, thanks to its
         ))
     (.setEnabled true)))
 
-[...]
+;; [...]
 
 (defn init! []
   (load-phones! state)
