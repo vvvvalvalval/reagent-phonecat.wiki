@@ -2,9 +2,9 @@ So far we've been cheating by using a hardcoded list of phones, now let's make o
 
 Our HTTP server serves the list of phones in JSON format at the path `/phones/phones.json`. What we need to do is:
 
-1 Send an AJAX HTTP request at `GET /phones/phones.json`
-2 Parse the JSON response into Clojure data structures so we can manipulate them
-3 When the response arrives, update the state of our application with the list of phones we've just loaded.
+1. Send an AJAX HTTP request at `GET /phones/phones.json`
+2. Parse the JSON response into Clojure data structures so we can manipulate them
+3. When the response arrives, update the state of our application with the list of phones we've just loaded.
 
 As a first change, our atom states now starts with an empty vector of phones : 
 
