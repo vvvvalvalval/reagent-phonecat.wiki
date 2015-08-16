@@ -76,7 +76,7 @@ So we know how to fetch the data, but where are we going to store it? In a class
 
 We *could* do that, but currently the general mindset of the Reagent community really advocates putting all the state in one place, and avoid local state, which is harder to keep in sync.
 
-So instead, our global `state` atom is going to host a collection into which we'll store phone details whenever we need them.
+So instead, our global `state` atom is going to host a collection into which we'll store phone details whenever we need them. You should think of it as a local view of your database.
 
 ```clojure
 (def state "Reagent atom that holds our global application state." 
@@ -123,4 +123,69 @@ It is a possibility, but an interesting alternative is to simply watch page chan
 ```
 
 We've used a multi method in order to dispatch on pages in an extensible way.
+
+Now let's actually write the view for this phone page: 
+
+```clojure
+(declare ;; here we declare our components to define their in an order that feels natural.  
+  top-cpnt 
+    phones-list-page
+      ;; ...
+    phone-page
+      phone-detail-cpnt
+        phone-spec-cpnt)
+
+;; ...
+
+(defn phone-page [phone-id]
+  (let [phone-cursor (rg/cursor state [:phone-by-id phone-id])
+        phone @phone-cursor]
+    (cond 
+      phone [phone-detail-cpnt phone] 
+      :not-loaded-yet [:div])))
+
+(defn phone-detail-cpnt [phone]
+  (let [{:keys [images name description availability additionalFeatures]
+         {:keys [ram flash]} :storage
+         {:keys [type talkTime standbyTime]} :battery
+         {:keys [cell wifi bluetooth infrared gps]} :connectivity
+         {:keys [os ui]} :android
+         {:keys [dimensions weight]} :sizeAndWeight
+         {:keys [screenSize screenResolution touchScreen]} :display
+         {:keys [cpu usb audioJack fmRadio accelerometer]} :hardware
+         {:keys [primary features]} :camera
+         } phone]
+    [:div
+     [:img.phone {:src (first images)}]
+     [:h1 name]
+     [:p description]
+
+     [:ul.phone-thumbs
+      (for [img images]
+        [:li [:img {:src img}]])]
+     
+     [:ul.specs
+      [phone-spec-cpnt "Availability and Networks" [(cons "Availability" availability)]]
+      [phone-spec-cpnt "Battery" [["Type" type] ["Talk Time" talkTime] ["Standby time (max)" standbyTime]]]
+      [phone-spec-cpnt "Storage and Memory" [["RAM" ram] ["Internal Storage" flash]]]
+      [phone-spec-cpnt "Connectivity" [["Network Support" cell] ["WiFi" wifi] ["Bluetooth" bluetooth] ["Infrared" (str  infrared)] ["GPS" (str gps)]]]
+      [phone-spec-cpnt "Android" [["OS Version" os] ["UI" ui]]]
+      [phone-spec-cpnt "Size and Weight" [(cons "Dimensions" dimensions) ["Weight" weight]]]
+      [phone-spec-cpnt "Display" [["Screen size" screenSize] ["Screen resolution" screenResolution] ["Touch screen" (str touchScreen)]]]
+      [phone-spec-cpnt "Hardware" [["CPU" cpu] ["USB" usb] ["Audio / headphone jack" audioJack] ["FM Radio" (str fmRadio)] ["Accelerometer" (str  accelerometer)]]]
+      [phone-spec-cpnt "Camera" [["Primary" primary] ["Features" (str/join ", " features)]]]
+      [:li
+       [:span "Additional Features"]
+       [:dd additionalFeatures]]
+      ]
+     ]))
+
+(defn phone-spec-cpnt [title kvs]
+  [:li
+   [:span title]
+   [:dl (->> kvs (mapcat (fn [[t & ds]]
+                           [[:dt t] (for [d ds][:dd d])]
+                           )))]])
+```
+
 
