@@ -188,4 +188,4 @@ Now let's actually write the view for this phone page:
                            )))]])
 ```
 
-
+Here we have a `phone-detail-cpnt` component that accepts a phone data structure and returns the view for it, wrapped by a `phone-page` component that controls whether the phone has yet been loaded. `phone-spec-component` helps us keep the code concise by factoring out some of the DOM.
