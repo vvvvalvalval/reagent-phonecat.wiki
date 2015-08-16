@@ -1,0 +1,126 @@
+In this step, we'll make the detailed phone page. This will be an occasion to practice templating and data-loading a little more.
+
+(*Note*: I've merged in the Step 9 of the original tutorial, which introduced a dedicated AngularJS feature (filters) which is trivial in Reagent since you have all the expressivity of ClojureScript to describe your views in Reagent.)
+
+## Fetching the phone detail data
+
+Our HTTP server now serves phones detail data at `GET /phones/<phone-id>.json`, for instance:
+```json
+{
+    "additionalFeatures": "Front Facing 1.3MP Camera", 
+    "android": {
+        "os": "Android 2.2", 
+        "ui": "Dell Stage"
+    }, 
+    "availability": [
+        "T-Mobile"
+    ], 
+    "battery": {
+        "standbyTime": "", 
+        "talkTime": "", 
+        "type": "Lithium Ion (Li-Ion) (2780 mAH)"
+    }, 
+    "camera": {
+        "features": [
+            "Flash", 
+            "Video"
+        ], 
+        "primary": "5.0 megapixels"
+    }, 
+    "connectivity": {
+        "bluetooth": "Bluetooth 2.1", 
+        "cell": "T-mobile HSPA+ @ 2100/1900/AWS/850 MHz", 
+        "gps": true, 
+        "infrared": false, 
+        "wifi": "802.11 b/g"
+    }, 
+    "description": "Introducing Dell\u2122 Streak 7. Share photos, videos and movies together. It\u2019s small enough to carry around, big enough to gather around. Android\u2122 2.2-based tablet with over-the-air upgrade capability for future OS releases.  A vibrant 7-inch, multitouch display with full Adobe\u00ae Flash 10.1 pre-installed.  Includes a 1.3 MP front-facing camera for face-to-face chats on popular services such as Qik or Skype.  16 GB of internal storage, plus Wi-Fi, Bluetooth and built-in GPS keeps you in touch with the world around you.  Connect on your terms. Save with 2-year contract or flexibility with prepaid pay-as-you-go plans", 
+    "display": {
+        "screenResolution": "WVGA (800 x 480)", 
+        "screenSize": "7.0 inches", 
+        "touchScreen": true
+    }, 
+    "hardware": {
+        "accelerometer": true, 
+        "audioJack": "3.5mm", 
+        "cpu": "nVidia Tegra T20", 
+        "fmRadio": false, 
+        "physicalKeyboard": false, 
+        "usb": "USB 2.0"
+    }, 
+    "id": "dell-streak-7", 
+    "images": [
+        "img/phones/dell-streak-7.0.jpg", 
+        "img/phones/dell-streak-7.1.jpg", 
+        "img/phones/dell-streak-7.2.jpg", 
+        "img/phones/dell-streak-7.3.jpg", 
+        "img/phones/dell-streak-7.4.jpg"
+    ], 
+    "name": "Dell Streak 7", 
+    "sizeAndWeight": {
+        "dimensions": [
+            "199.9 mm (w)", 
+            "119.8 mm (h)", 
+            "12.4 mm (d)"
+        ], 
+        "weight": "450.0 grams"
+    }, 
+    "storage": {
+        "flash": "16000MB", 
+        "ram": "512MB"
+    }
+}
+```
+
+So we know how to fetch the data, but where are we going to store it? In a classical AngularJS app, you would store it as view-local state, i.e in the controller. This would be equivalent of having local state in our `phone-page` component.
+
+We *could* do that, but currently the general mindset of the Reagent community really advocates putting all the state in one place, and avoid local state, which is harder to keep in sync.
+
+So instead, our global `state` atom is going to host a collection into which we'll store phone details whenever we need them.
+
+```clojure
+(def state "Reagent atom that holds our global application state." 
+  (rg/atom {:phones []
+            :search ""
+            :order-prop :name
+            
+            :phone-by-id {} ;; the keys of this map will be phone ids, and the value detail data
+            
+            :navigation {:page :phones ;; can be any one of #{:phones :phone}
+                         :param {}}
+            }))
+```
+
+Let's write the function to load the phone details, nothing new here:
+
+```clojure
+(defn load-phone-details! "Fetches the list of phones from the server and updates the state atom with it" 
+  [state phone-id]
+  (ajx/GET (str "/phones/" phone-id ".json")
+           {:handler (fn [phone-data] (swap! state assoc-in [:phone-by-id phone-id] phone-data))
+            :error-handler (fn [details] 
+                             (.warn js/console (str "Failed to fetch phone data: " details)))
+            :response-format :json, :keywords? true}))
+```
+
+When does this function get called? We could call it as a side-effect of our `phone-page` function, but this is far from ideal, since a renderer function may be called a lot of times. In the next step, we'll introduce *stateful components*, which notably lend themselves to have an initialisation phase. 
+
+It is a possibility, but an interesting alternative is to simply watch page changes in the state and load the data accordingly. We'll just use `clojure.core/add-watch` on our navigational state:
+
+```clojure
+(defmulti load-page-data! (fn [page params] page))
+
+(defn watch-nav-changes! []
+  (add-watch navigational-state ::watch-nav-changes
+             (fn [_ _ _ {:keys [page params]}] (load-page-data! page params))
+             ))
+
+(defmethod load-page-data! :phones 
+  [_ _] (load-phones! state))
+
+(defmethod load-page-data! :phone 
+  [_ {:keys [phone-id]}] (load-phone-details! state phone-id))
+```
+
+We've used a multi method in order to dispatch on pages in an extensible way.
+
