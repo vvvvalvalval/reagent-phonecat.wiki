@@ -168,11 +168,11 @@ Now let's actually write the view for this phone page:
       [phone-spec-cpnt "Availability and Networks" [(cons "Availability" availability)]]
       [phone-spec-cpnt "Battery" [["Type" type] ["Talk Time" talkTime] ["Standby time (max)" standbyTime]]]
       [phone-spec-cpnt "Storage and Memory" [["RAM" ram] ["Internal Storage" flash]]]
-      [phone-spec-cpnt "Connectivity" [["Network Support" cell] ["WiFi" wifi] ["Bluetooth" bluetooth] ["Infrared" (str  infrared)] ["GPS" (str gps)]]]
+      [phone-spec-cpnt "Connectivity" [["Network Support" cell] ["WiFi" wifi] ["Bluetooth" bluetooth] ["Infrared" (checkmark infrared)] ["GPS" (checkmark gps)]]]
       [phone-spec-cpnt "Android" [["OS Version" os] ["UI" ui]]]
       [phone-spec-cpnt "Size and Weight" [(cons "Dimensions" dimensions) ["Weight" weight]]]
-      [phone-spec-cpnt "Display" [["Screen size" screenSize] ["Screen resolution" screenResolution] ["Touch screen" (str touchScreen)]]]
-      [phone-spec-cpnt "Hardware" [["CPU" cpu] ["USB" usb] ["Audio / headphone jack" audioJack] ["FM Radio" (str fmRadio)] ["Accelerometer" (str  accelerometer)]]]
+      [phone-spec-cpnt "Display" [["Screen size" screenSize] ["Screen resolution" screenResolution] ["Touch screen" (checkmark touchScreen)]]]
+      [phone-spec-cpnt "Hardware" [["CPU" cpu] ["USB" usb] ["Audio / headphone jack" audioJack] ["FM Radio" (checkmark fmRadio)] ["Accelerometer" (checkmark accelerometer)]]]
       [phone-spec-cpnt "Camera" [["Primary" primary] ["Features" (str/join ", " features)]]]
       [:li
        [:span "Additional Features"]
@@ -186,6 +186,8 @@ Now let's actually write the view for this phone page:
    [:dl (->> kvs (mapcat (fn [[t & ds]]
                            [[:dt t] (for [d ds][:dd d])]
                            )))]])
+
+(defn checkmark [input] (if input \u2713 \u2718))
 ```
 
 Here we have a `phone-detail-cpnt` component that accepts a phone data structure and returns the view for it, wrapped by a `phone-page` component that controls whether the phone has yet been loaded. `phone-spec-component` helps us keep the code concise by factoring out some of the DOM.
