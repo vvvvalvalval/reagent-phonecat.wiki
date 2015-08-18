@@ -133,7 +133,8 @@ Now let's actually write the view for this phone page:
       ;; ...
     phone-page
       phone-detail-cpnt
-        phone-spec-cpnt)
+        phone-spec-cpnt
+        checkmark)
 
 ;; ...
 
