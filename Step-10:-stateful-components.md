@@ -48,3 +48,24 @@ Mission accomplished, you say? Not so fast! There's a subtle bug here. Try the f
 2. then manually change the URL of your tab to that of another phone, e.g [http://localhost:3000/#/phones/droid-pro-by-motorola](http://localhost:3000/#/phones/droid-pro-by-motorola)
 
 Notice anything? *The main picture does not change when you go from one page to the other.* In other words, the local state of the first page is still effective in the second page.
+
+### Second try: correct lifecycle management
+
+Actually, the solution to the above problem is a one-liner: 
+
+```clojure
+(defn phone-page [phone-id]
+  (let [phone-cursor (rg/cursor state [:phone-by-id phone-id])
+        phone @phone-cursor]
+    (cond 
+      phone ^{:key phone-id} [phone-detail-cpnt phone] ;; adding a :key property in the meta when calling our component
+      :not-loaded-yet [:div])))
+```
+
+#### Explanation
+
+This section is a little more advanced that the rest of the tutorial. Feel free to skip in at first.
+
+What went wrong on the first try? We're facing a component lifecycle management issue here. Before our component gets mounted to the DOM, React performs the initialization of our state, in this case setting the initial value of the `local-state` atom. But when we're moving from one phone page to another, React's diffing algorithm does not see any difference: there was a `phone-detail-cpnt` node, and now there's still a `phone-detail-cpnt` node in the same place. React does not know we're dealing with another phone. For this reason, the initialization of the component is not performed when we want to.
+
+Fortunately, there's an easy solution to this. React lets us add a `key` property to a component, as a hint to its diffing algorithm. By binding the id of the current phone to this `key` property, we can make React's diffing algorithm aware of when the phone changes. In Reagent, this can be done by adding a `:key` property to the metadata map of the form that invokes the component. This is exactly what we did in the above code.
