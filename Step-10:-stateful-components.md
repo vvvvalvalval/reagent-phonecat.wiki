@@ -43,6 +43,7 @@ Using the method described above, let's give some local state to our `phone-deta
 If you go to [some phone page](http://localhost:3000/#/phones/droid-2-global-by-motorola), you can click on the images and see how the main image changes.
 
 Mission accomplished, you say? Not so fast! There's a subtle bug here. Try the following procedure:
+
 1. go to the page of some phone, e.g [http://localhost:3000/#/phones/droid-2-global-by-motorola](http://localhost:3000/#/phones/droid-2-global-by-motorola)
 2. then manually change the URL of your tab to that of another phone, e.g [http://localhost:3000/#/phones/droid-pro-by-motorola](http://localhost:3000/#/phones/droid-pro-by-motorola)
 
