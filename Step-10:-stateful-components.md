@@ -4,7 +4,9 @@ Sometimes, it really only makes sense to have some state be local to a component
 
 Reagent wraps React, and in React all components can be stateful out of the box. In React, you make a stateful component by implementing some [lifecycle methods](https://facebook.github.io/react/docs/component-specs.html).
 
-Reagent strives to make using React less tedious by hiding most of the lifecycle boilerplate from you. In Reagent, you make a stateful by writing not a rendering function, but a function returning a rendering function. The local state is simply locals of the outer function, over which the inner function closes. The general recipe is this:
+Reagent strives to make using React less tedious by hiding most of the lifecycle boilerplate from you. In Reagent, you make a stateful by writing not a rendering function, but a function returning a rendering function. The local state is simply locals of the outer function, over which the inner function closes. 
+
+The general recipe for stateful components is as follows:
 
 ```clojure 
 (def my-stateful-component [x y]
