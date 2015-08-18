@@ -23,6 +23,7 @@ You can find more examples of this on the [project page of Reagent](https://reag
 
 Using the method described above, let's give some local state to our `phone-detail-cpnt`:
 
+```clojure
 (defn phone-detail-cpnt [phone]
   (let [{:keys [images]} phone
         local-state (rg/atom {:main-image (first images)})]
@@ -41,6 +42,7 @@ Using the method described above, let's give some local state to our `phone-deta
      
      ;; ...
      ]))))
+```
 
 If you go to [some phone page](http://localhost:3000/#/phones/droid-2-global-by-motorola), you can click on the images and see how the main image changes.
 
