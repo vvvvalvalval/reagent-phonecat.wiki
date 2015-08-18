@@ -73,3 +73,5 @@ What went wrong on the first try? We're facing a component lifecycle management 
 Fortunately, there's an easy solution to this. React lets us add a `key` property to a component, as a hint to its diffing algorithm. By binding the id of the current phone to this `key` property, we can make React's diffing algorithm aware of when the phone changes. In Reagent, this can be done by adding a `:key` property to the metadata map of the form that invokes the component. This is exactly what we did in the above code.
 
 Once this correction made, when we move from one page to another, the diffing algorithm can see that this is a different `phone-detail-cpnt` node. The initial `phone-detail-cpnt` node unmounts, a new one mounts and the initialization is performed again.
+
+For more insights on this topic, see React's documentation for [reconciliation](https://facebook.github.io/react/docs/reconciliation.html).
