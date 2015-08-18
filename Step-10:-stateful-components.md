@@ -53,7 +53,7 @@ Notice anything? *The main picture does not change when you go from one page to 
 
 ### Second try: correct lifecycle management
 
-Actually, the solution to the above problem is a one-liner: 
+Actually, the solution to the above problem is a one-line change: 
 
 ```clojure
 (defn phone-page [phone-id]
