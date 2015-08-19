@@ -1,6 +1,7 @@
 In order to get familiar with Reagent syntax for representing views, let's add some static content to our page. 
 The `reagent-phonecat.core` namespaces now looks like:
 
+```clojure
     (def static-content "Some sample, statically defined DOM content."
      [:ul#phones-list
       [:li.phone-item 
@@ -10,7 +11,7 @@ The `reagent-phonecat.core` namespaces now looks like:
        [:span "Motorola XOOM™ with Wi-Fi"]
        [:p "The Next, Next Generation tablet."]]
       ])
-
+```
     (defn mount-root "Creates the application view and injects ('mounts') it into the root element." 
       []
       (rg/render 
