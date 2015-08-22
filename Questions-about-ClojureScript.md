@@ -1,5 +1,7 @@
 This page aims at answering some concerns JavaScript developers may have regarding using ClojureScript.
 
+WIP, contributions welcome.
+
 [Language features and semantics](#language-features-and-semantics)
 
 * [Why on Earth would immutable collections be better than regular collections?](#why-on-earth-would-immutable-collections-be-better-than-regular-collections)
