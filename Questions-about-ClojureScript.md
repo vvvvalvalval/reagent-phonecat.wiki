@@ -2,6 +2,25 @@ This page aims at answering some concerns JavaScript developers may have regardi
 
 [Language features and semantics](#language-features-and-semantics)
 
+* [Why on Earth would immutable collections be better than regular collections?](#why-on-earth-would-immutable-collections-be-better-than-regular-collections)
+*[What value do macros bring?]()
+*[… but I heard macros are bad practice, yielding code that is hard to reason about. Why use a language that supports them?]()
+*[Can I call JavaScript from ClojureScript?]()
+*[Can I use existing JavaScript librairies from ClojureScript?]()
+*[Does ClojureScript work in old browsers?]()
+*[Can I re-use React components in ClojureScript?]()
+
+[Tools]()
+
+*[Are there good editors for ClojureScript?]()
+*[Are there build tools for ClojureScript?]()
+*[]()
+*[]()
+*[]()
+*[]()
+
+
+
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
 *'Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?'*
