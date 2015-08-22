@@ -1,3 +1,7 @@
+This page aims at answering some concerns JavaScript developers may have regarding using ClojureScript.
+
+[Language features and semantics](#language-features-and-semantics)
+
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
 *'Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?'*
