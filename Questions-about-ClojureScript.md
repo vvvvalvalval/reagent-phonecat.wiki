@@ -14,10 +14,19 @@ This page aims at answering some concerns JavaScript developers may have regardi
 
 *[Are there good editors for ClojureScript?]()
 *[Are there build tools for ClojureScript?]()
-*[]()
-*[]()
-*[]()
-*[]()
+*[I don’t feel very good about ClojureScript relying on Google Closure.]()
+
+[Learning ClojureScript]()
+
+*[Is ClojureScript hard to learn?]()
+*[Is it only suitable for academics?]()
+
+[Ecosystem]()
+
+*[What’s ClojureScript's equivalent of Underscore.js / Lodash ?]()
+*[What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)]()
+*[Do people use ClojureScript in production?]()
+*[ClojureScript looks nice in theory, but does it ‘just work’?]()
 
 
 
@@ -129,7 +138,7 @@ You don’t have this impediment when using Google Closure from ClojureScript, b
 
 ## Learning ClojureScript
 
-### Is ClojureScript hard to learn? How long will it take?
+### Is ClojureScript hard to learn?
 This varies significantly depending on your background.
 Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive. The building blocks of your programs are quite similar (functions and data structures) , and you don’t have to learn to avoid all the traps of JavaScript. 
 
