@@ -1,11 +1,12 @@
+## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
-*Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?*
+*'Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?'*
 
-Actually, you can change immutable data structures, it’s just that ‘change’ does not mean the same thing. In this case, changing means making a new data structure, that has some differences to the one you started with.
+Actually, you *can* change immutable data structures, it’s just that ‘change’ does not mean the same thing. In this case, changing means making a *new* data structure, that has some differences to the one you started with.
 
 In JavaScript, you’re already doing this when working with strings, booleans, and numbers: incrementing a number is making a new number; appending to a string is making a new string.
 
-So you should really not think of immutable data structures as constrained containers, but as composite values. 
+So you should really not think of immutable data structures as constrained containers, but as *composite values*. 
 
 You should feel reassured by the fact that persistent data structures are hard to implement efficiently. There are some sophisticated algorithms doing the heavy lifting for you behind the scenes so you can have your cake and eat it too. This is similar to Garbage Collection: an algorithmic innovation which yields semantics that are less natural for computers and more natural for humans.
 
@@ -20,7 +21,7 @@ For example, the `doto` macro lets you write
 
 ```clojure
 (def my-date (doto (new Date)
-  (.setDate 7) (.setMonth 7) (.setFullYear 1991)))
+               (.setDate 7) (.setMonth 7) (.setFullYear 1991)))
 ```
 
 which is *as if* you had written:
@@ -45,15 +46,15 @@ var myDate = (function(){
 }());
 ```
 
-More profundly, macros make it trivial to separate 2 important concerns: making well-structured programs, and making them practical from a syntactic viewpoint.
+More profoundly, macros make it trivial to separate 2 important concerns: making well-structured programs, and making them practical from a syntactic viewpoint.
 
 But macros are not merely a means of eliminating tedium. By letting you extend and manipulate the syntax of ClojureScript, they enable you to import new paradigms to your programs.
 
 Macros in ClojureScript make it possible to add these “features” to ClojureScript *à la carte, **as librairies***:
 
-* Golang-style CSPs and ‘go-routines’ for asynchrony
-* OCaml-style pattern matching
-* an optional static type checker
+* [Golang-style CSPs](https://github.com/clojure/core.async) and ‘go-routines’ for asynchrony
+* OCaml-style [pattern matching](https://github.com/clojure/core.match)
+* an optional [static type checker](https://github.com/clojure/core.typed)
 
 Let’s also note that macros have zero runtime overhead, since everything they do happens when generating JavaScript. 
 
@@ -64,24 +65,6 @@ Indeed, even in the ClojureScript community it is considered bad style to use a 
 But from time to time, you need to make a conceptual leap that only macros can achieve, because the tedium in the syntax cannot be mitigated with functions, or because it requires code analysis.
 
 Macros are like planes. You don’t want to take a plane everyday to go to work. But from time to time, planes allow you to reach another continent in a matter of hours, so we’re glad we have them.
-
-
-### Are there good editors for ClojureScript?
-Definitely. A lot of people use Emacs with Clojure, there are also excellent plugins for IntelliJ, Vim, Eclipse and Sublime Text.
-
-You’ll probably fine than structural editing is more practical than what you’re used to, because it naturally lets you manipulate the building blocks of your code (i.e expressions, not lines or words).
-
-### Are there build tools for ClojureScript?
-Yes. Most ClojureScript developers use Leiningen to manage ClojureScript, which manages dependencies loading, packaging, and has plugins for front-end development workflow (CSS pre-processing, assets minification, etc.).
-
-In particular, ClojureScript with Figwheel is arguably the state-of-the-art of interactive front-end development, thanks to live code reloading and the ClojureScript REPL.
-
-### Is it only suitable for academics?
-I heard functional programming is accessible to people who have a Ph.D.
-You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
-
-I thought LISP was an archaic language. Surely more modern languages are more advanced.
-
 
 ### Can I call JavaScript from ClojureScript?
 ClojureScript has very good JavaScript interoperability. ClojureScript function are regular JavaScript functions. The language provides primitives to access native browser objects, access and set properties of objects, create and manipulate JavaScript objects and arrays, and call any JavaScript function or method.
@@ -94,27 +77,21 @@ Yes, for example many ClojureScript developers use librairies like React or d3.
 ### Does ClojureScript work in old browsers?
 ClojureScript compiles to ES3-compliant code. It requires less discipline to write portable code in ClojureScript than in vanilla JS.
 
-
-
-### Is ClojureScript hard to learn? How long will it take?
-This varies significantly depending on your background.
-Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive. The building blocks of your programs are quite similar (functions and data structures) , and you don’t have to learn to avoid all the traps of JavaScript. 
-
-
-### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
-It’s ClojureScript itself! ClojureScript comes with an excellent collections library. All the collections functions you know and love are there (map, reduce, filter, remove, …), and they work on abstractions, which means they are not restricted to javascripts objects and arraylikes.
-
-### What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)
-You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity primitives and a decent standard library. ClojureScript as a platform adresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
-
-### ClojureScript looks nice in theory, but does it ‘just work’?
-In many people’s opinion, more so than JavaScript :). The language semantics are less slippery, and the tooling is now mature enough to be used without worry.
-
-### Do people use ClojureScript in production?
-Yes they do.
-
 ### Can I re-use React components in ClojureScript?
 Yes! Besides the fact that you can just use React in ClojureScript, the most popular ClojureScript wrappers to React (Om, Reagent and Quiescent) all let you include React components without any effort.
+
+
+## Tools
+### Are there good editors for ClojureScript?
+Definitely. A lot of people use Emacs with Clojure, there are also excellent plugins for IntelliJ, Vim, Eclipse and Sublime Text.
+
+You’ll probably fine than structural editing is more practical than what you’re used to, because it naturally lets you manipulate the building blocks of your code (i.e expressions, not lines or words).
+
+### Are there build tools for ClojureScript?
+Yes. Most ClojureScript developers use Leiningen to manage ClojureScript, which manages dependencies loading, packaging, and has plugins for front-end development workflow (CSS pre-processing, assets minification, etc.).
+
+In particular, ClojureScript with Figwheel is arguably the state-of-the-art of interactive front-end development, thanks to live code reloading and the ClojureScript REPL.
+
 
 ### I don’t feel very good about ClojureScript relying on Google Closure.
 Google Closure offers compelling advantages for front-end JavaScript developers:
@@ -126,3 +103,27 @@ Google Closure offers compelling advantages for front-end JavaScript developers:
 The majority of JavaScript developers have rejected Google Closure because of a major drawback: for dead-code elimination to work, they had to follow strict discipline about the JavaScript they write (in particular, it ended up looking a lot like Java).
 
 You don’t have this impediment when using Google Closure from ClojureScript, because the ClojureScript compiler emits JavaScript that is optimized for Closure out of the box. This means you can reap the benefits listed above without making any compromise on your language semantics.
+
+## Learning ClojureScript
+
+### Is ClojureScript hard to learn? How long will it take?
+This varies significantly depending on your background.
+Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive. The building blocks of your programs are quite similar (functions and data structures) , and you don’t have to learn to avoid all the traps of JavaScript. 
+
+### Is it only suitable for academics?
+*I heard functional programming is accessible to people who have a Ph.D.*
+You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
+
+## Ecosystem
+### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
+It’s ClojureScript itself! ClojureScript comes with an excellent collections library. All the collections functions you know and love are there (map, reduce, filter, remove, …), and they work on abstractions, which means they are not restricted to javascripts objects and arraylikes.
+
+### What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)
+You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity primitives and a decent standard library. ClojureScript as a platform adresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
+
+### Do people use ClojureScript in production?
+Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
+
+### ClojureScript looks nice in theory, but does it ‘just work’?
+In many people’s opinion, more so than JavaScript :). The language semantics are less slippery, and the tooling is now mature enough to be used without worry.
+
