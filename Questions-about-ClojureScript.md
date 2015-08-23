@@ -154,6 +154,8 @@ The majority of JavaScript developers have rejected Google Closure because of a 
 
 You don’t have this impediment when using Google Closure from ClojureScript, because the ClojureScript compiler emits JavaScript that is optimized for Closure out of the box. This means you can reap the benefits listed above without making any compromise on your language semantics.
 
+Dead-code elimination is a great convenience for the application developer, but it has even deeper benefits for the development of the ecosystem. Library authors no longer have to make functionality-vs-weight tradeoffs because the users only get the bytes they use.
+
 ## Learning ClojureScript
 
 ### Is ClojureScript hard to learn?
