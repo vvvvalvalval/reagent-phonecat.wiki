@@ -21,11 +21,6 @@ WIP, contributions welcome.
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
 
-[Learning ClojureScript](#learning-clojurescript)
-
-* [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
-* [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
-
 [Ecosystem](#ecosystem)
 
 * [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
@@ -36,6 +31,11 @@ WIP, contributions welcome.
 * [What's the debugging story like?](#whats-the-debugging-story-like)
 * [ClojureScript looks nice in theory, but does it ‘just work’?](#clojurescript-looks-nice-in-theory-but-does-it-just-work)
 * [Is ClojureScript slow?](#is-clojurescript-slow)
+
+[Learning ClojureScript](#learning-clojurescript)
+
+* [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
+* [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
 
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
@@ -157,22 +157,6 @@ You don’t have this impediment when using Google Closure from ClojureScript, b
 
 Dead-code elimination is a great convenience for the application developer, but it has even deeper benefits for the development of the ecosystem. Library authors no longer have to make functionality-vs-weight tradeoffs because the users only get the bytes they use.
 
-## Learning ClojureScript
-
-### Is ClojureScript hard to learn?
-This varies significantly depending on people’s programming experience and aptitudes.
-
-If you’re a JavaScript developer, you’re in a good starting place to learn Clojure(Script) - more so than if you program in a classical language such as Ruby or Java - because JavaScript has already educated you to first-class functions, dynamic typing, conveying information with data structures (not classes), and organizing your code in namespaces (not class hierarchies).
-
-Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive, because you don’t have to learn to avoid all the traps of JavaScript. The REPL and the fact that documentation is included in the language play a critical role in speeding up the learning process.
-
-In all likelihood, the big challenge will not be to assimilate new concepts, but to forget old ones. As Yoda put it: ‘You must unlearn what you have learned [about imperative and object-oriented paradigms]’; this makes it harder for experienced programmers. Having said that, if you’ve been developing with JavaScript in a near-to-functional style (as [advocated](https://www.youtube.com/watch?v=ya4UHuXNygM) e.g by Douglas Crockford), this won’t really be a problem.
-
-### Is it only suitable for academics?
-
-> I heard functional programming is only accessible to people who have a Ph.D.
-
-You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
 
 ## Ecosystem
 ### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
@@ -230,3 +214,20 @@ Actually, the creators of ClojureScript had the pleasant surprise that JavaScrip
 ClojureScript's persistent data structures are obviously slower than JavaScript arrays and objects, but not as much as you'd think, because they were not implemented in a naive way (it's not cloning or copy-on-write). Here's a [benchmark](https://github.com/swannodette/mori/wiki/Benchmarking) to give you an idea.
 
 In addition, persistent data structures allow for global optimizations that are not possible with mutable data structures. In particular, ClojureScript has been known to significantly improve the performance of React apps by using persistent data structures for caching (http://swannodette.github.io/2013/12/17/the-future-of-javascript-mvcs/).
+
+## Learning ClojureScript
+
+### Is ClojureScript hard to learn?
+This varies significantly depending on people’s programming experience and aptitudes.
+
+If you’re a JavaScript developer, you’re in a good starting place to learn Clojure(Script) - more so than if you program in a classical language such as Ruby or Java - because JavaScript has already educated you to first-class functions, dynamic typing, conveying information with data structures (not classes), and organizing your code in namespaces (not class hierarchies).
+
+Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive, because you don’t have to learn to avoid all the traps of JavaScript. The REPL and the fact that documentation is included in the language play a critical role in speeding up the learning process.
+
+In all likelihood, the big challenge will not be to assimilate new concepts, but to forget old ones. As Yoda put it: ‘You must unlearn what you have learned [about imperative and object-oriented paradigms]’; this makes it harder for experienced programmers. Having said that, if you’ve been developing with JavaScript in a near-to-functional style (as [advocated](https://www.youtube.com/watch?v=ya4UHuXNygM) e.g by Douglas Crockford), this won’t really be a problem.
+
+### Is it only suitable for academics?
+
+> I heard functional programming is only accessible to people who have a Ph.D.
+
+You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
