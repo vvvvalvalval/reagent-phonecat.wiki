@@ -10,6 +10,9 @@ WIP, contributions welcome.
 * [Can I call JavaScript from ClojureScript?](#can-i-call-javascript-from-clojurescript)
 * [Can I use existing JavaScript libraries from ClojureScript?](#can-i-use-existing-javascript-libraries-from-clojurescript)
 * [Does ClojureScript work in old browsers?](#does-clojurescript-work-in-old-browsers)
+
+[React and Flux](#react-and-flux)
+* [Does ClojureScript play well with React/Flux?](#does-clojurescript-play-well-with-reactflux-)
 * [Can I re-use React components in ClojureScript?](#can-i-re-use-react-components-in-clojurescript)
 
 [Tools](#tools)
