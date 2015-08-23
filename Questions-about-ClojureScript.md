@@ -201,7 +201,7 @@ would become:
 (let [result (+ x (spy (myFun y)))])
 ```
 
-and you would see the same information in the console.
+and you would see the same information in the console. Cool, huh?
 
 ### ClojureScript looks nice in theory, but does it ‘just work’?
 In many people’s opinion, more so than JavaScript :). The language semantics are less slippery, and the tooling is now mature enough to be used without worry.
