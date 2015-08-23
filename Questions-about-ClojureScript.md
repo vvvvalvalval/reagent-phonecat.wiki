@@ -126,6 +126,39 @@ Yes. Most ClojureScript developers use Leiningen to manage ClojureScript, which 
 
 In particular, ClojureScript with Figwheel is arguably the state-of-the-art of interactive front-end development, thanks to live code reloading and the ClojureScript REPL.
 
+### What’s the debugging story like?
+[Source maps](https://github.com/clojure/clojurescript/wiki/Source-maps) support is very good, in particular it can map to production code. Whenever you see an error or a log, you can navigate to the source ClojureScript file from your browser.
+
+In addition to this, live code reloading and REPL-based development give you access to your program while it’s running, enabling you to manually test and change your code with a very tight feedback loop. 
+
+Following functional programming principles generally makes your code much easier to test and debug, because pure functions don’t require you to set up any state for re-creating bug conditions.
+
+**Icing on the cake:** Macros help you here too. A typical JavaScript debugging technique is to insert `console.log` calls in the middle of your code, but this quickly gets tedious and intrusive.
+
+For example, let’s assume you have this code, and suspect the myFun function is faulty:
+
+```javascript
+var result = x + myFun(y);
+```
+
+What you would have to do is:
+
+```javascript
+var z = myFun(y);
+console.log(“myFun(y) : “, z);
+var result = x + z;
+```
+
+In ClojureScript, you can use a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
+```clojure
+(let [x (myFun y)])
+```
+would become:
+```clojure
+(let [x (spy (myFun y))])
+```
+
+and you would see the same information in the console.
 
 ### I don’t feel very good about ClojureScript relying on Google Closure.
 Google Closure offers compelling advantages for front-end JavaScript developers:
