@@ -130,7 +130,11 @@ Yes, for example many ClojureScript developers use libraries like React or d3.
 It’s ClojureScript itself! ClojureScript comes with an excellent collections library. All the collections functions you know and love are there (map, reduce, filter, remove, …), and they work on abstractions, which means they are not restricted to javascripts objects and array-likes.
 
 ### What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)
-You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity, primitives and a decent standard library. ClojureScript as a platform addresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
+You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity, primitives and a decent standard library. 
+
+ClojureScript as a platform addresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
+
+To get started on ClojureScript projects, the ClojureScript Wiki provides several [projects templates](https://github.com/clojure/clojurescript/wiki#project-templates), as well as a catalog of [libraries](https://github.com/clojure/clojurescript/wiki#libraries).
 
 ### Do people use ClojureScript in production?
 Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
