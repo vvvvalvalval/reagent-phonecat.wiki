@@ -151,11 +151,11 @@ var result = x + z;
 
 In ClojureScript, you can use a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
 ```clojure
-(let [x (myFun y)])
+(let [result (+ x (myFun y))])
 ```
 would become:
 ```clojure
-(let [x (spy (myFun y))])
+(let [result (+ x (spy (myFun y)))])
 ```
 
 and you would see the same information in the console.
