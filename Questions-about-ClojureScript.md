@@ -27,6 +27,9 @@ WIP, contributions welcome.
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
 
+[Platforms]()
+
+
 [Practical use](#practical-use)
 * [What's the debugging story like?](#whats-the-debugging-story-like)
 * [ClojureScript looks nice in theory, but does it ‘just work’?](#clojurescript-looks-nice-in-theory-but-does-it-just-work)
@@ -168,6 +171,23 @@ You don’t have this impediment when using Google Closure from ClojureScript, b
 
 Dead-code elimination is a great convenience for the application developer, but it has even deeper benefits for the development of the ecosystem. Library authors no longer have to make functionality-vs-weight tradeoffs because the users only get the bytes they use.
 
+
+## Platform
+### Can I run ClojureScript on the server-side, and share logic between server and client?
+
+First, ClojureScript targets all major JavaScript engines. Therefore, you *can* run need on NodeJS.
+
+However, you won't find many examples of ClojureScript for writing NodeJS servers. For a variety of reasons, people tend to prefer the original JVM Clojure on the server (the library ecosystem is more mature, and it does not force you to write asynchronous code).
+
+Since Clojure 1.7, it has become very easy to write Clojure code that targets both the Java and JavaScript runtimes. 
+
+However, when that approach fails (in the cases where you need to rely on JavaScript-specific functionality on both server and client), people tend to turn to Nashorn, the JavaScript runtime embedded in Java 8.
+
+Which brings us to:
+
+### Can I make isomorphic applications with ClojureScript?
+
+[Various](https://www.paren.com/posts/isomorphic-clojure-part-1) [Proofs of concept](http://blog.sparrho.com/post/111401717082/introducing-supper-making-om-isomorphic) have been published towards this goal, but currently there are no ready-made library solutions like Fluxible for this problem.
 
 ## Practical use
 ### What’s the debugging story like?
