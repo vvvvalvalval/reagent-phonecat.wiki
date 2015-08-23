@@ -16,6 +16,7 @@ WIP, contributions welcome.
 
 * [Are there good editors for ClojureScript?](#are-there-good-editors-for-clojurescript)
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
+* [What's the debugging story like?](#whats-the-debugging-story-like)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
 
 [Learning ClojureScript](#learning-clojurescript)
