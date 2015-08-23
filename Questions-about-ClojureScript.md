@@ -27,8 +27,10 @@ WIP, contributions welcome.
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
 
-[Platforms]()
 
+[Platform](#platform)
+* [Can I run ClojureScript on the server-side, and share logic between server and client?](#can-i-run-clojurescript-on-the-server-side-and-share-logic-between-server-and-client)
+* [Can I make isomorphic applications with ClojureScript?](#can-i-make-isomorphic-applications-with-clojurescript)
 
 [Practical use](#practical-use)
 * [What's the debugging story like?](#whats-the-debugging-story-like)
