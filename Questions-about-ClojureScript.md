@@ -146,12 +146,12 @@ Yes! Besides the fact that you can just use React in ClojureScript, the most pop
 
 ## Tools
 ### Are there good editors for ClojureScript?
-Definitely. A lot of people use Emacs with Clojure, there are also excellent plugins for IntelliJ, Vim, Eclipse and Sublime Text.
+[Definitely](https://github.com/clojure/clojurescript/wiki#editors). A lot of people use Emacs with Clojure, there are also excellent plugins for IntelliJ, Vim, Eclipse and Sublime Text.
 
 You’ll probably find that structural editing is more practical than what you’re used to, because it naturally lets you manipulate the building blocks of your code (i.e expressions, not lines or words).
 
 ### Are there build tools for ClojureScript?
-Yes. Most ClojureScript developers use Leiningen to manage ClojureScript, which manages dependencies loading, packaging, and has plugins for front-end development workflow (CSS pre-processing, assets minification, etc.).
+Yes. Most ClojureScript developers use [Leiningen](http://leiningen.org/) to manage ClojureScript projects, which takes care of dependencies loading, packaging, and has plugins for front-end development workflow (CSS pre-processing, assets minification, etc.). Another popular tool is [Boot](http://boot-clj.com/).
 
 In particular, ClojureScript with Figwheel is arguably the state-of-the-art of interactive front-end development, thanks to live code reloading and the ClojureScript REPL.
 
