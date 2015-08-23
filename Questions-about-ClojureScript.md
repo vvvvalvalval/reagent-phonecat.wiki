@@ -11,6 +11,12 @@ WIP, contributions welcome.
 * [Can I use existing JavaScript libraries from ClojureScript?](#can-i-use-existing-javascript-libraries-from-clojurescript)
 * [Does ClojureScript work in old browsers?](#does-clojurescript-work-in-old-browsers)
 
+[Ecosystem](#ecosystem)
+
+* [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
+* [What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)](#what-frameworks-are-there-for-clojurescript--like-angularjs-backbone-ember-etc)
+* [Do people use ClojureScript in production?](#do-people-use-clojurescript-in-production)
+
 [React and Flux](#react-and-flux)
 * [Does ClojureScript play well with React/Flux?](#does-clojurescript-play-well-with-reactflux-)
 * [Can I re-use React components in ClojureScript?](#can-i-re-use-react-components-in-clojurescript)
@@ -20,12 +26,6 @@ WIP, contributions welcome.
 * [Are there good editors for ClojureScript?](#are-there-good-editors-for-clojurescript)
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
-
-[Ecosystem](#ecosystem)
-
-* [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
-* [What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)](#what-frameworks-are-there-for-clojurescript--like-angularjs-backbone-ember-etc)
-* [Do people use ClojureScript in production?](#do-people-use-clojurescript-in-production)
 
 [Practical use](#practical-use)
 * [What's the debugging story like?](#whats-the-debugging-story-like)
@@ -117,6 +117,17 @@ Yes, for example many ClojureScript developers use libraries like React or d3.
 ClojureScript compiles to ES3-compliant code. It requires less discipline to write portable code in ClojureScript than in vanilla JS.
 
 
+## Ecosystem
+### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
+It’s ClojureScript itself! ClojureScript comes with an excellent collections library. All the collections functions you know and love are there (map, reduce, filter, remove, …), and they work on abstractions, which means they are not restricted to javascripts objects and array-likes.
+
+### What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)
+You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity, primitives and a decent standard library. ClojureScript as a platform addresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
+
+### Do people use ClojureScript in production?
+Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
+
+
 ## React and Flux
 
 ### Does ClojureScript play well with React/Flux ?
@@ -157,16 +168,6 @@ You don’t have this impediment when using Google Closure from ClojureScript, b
 
 Dead-code elimination is a great convenience for the application developer, but it has even deeper benefits for the development of the ecosystem. Library authors no longer have to make functionality-vs-weight tradeoffs because the users only get the bytes they use.
 
-
-## Ecosystem
-### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
-It’s ClojureScript itself! ClojureScript comes with an excellent collections library. All the collections functions you know and love are there (map, reduce, filter, remove, …), and they work on abstractions, which means they are not restricted to javascripts objects and array-likes.
-
-### What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)
-You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This is actually a good sign. In great part, what motivated these client-side frameworks was JavaScript’s lack of modularity, primitives and a decent standard library. ClojureScript as a platform addresses these concerns, and relies on the Google Closure library to address browser inconsistencies.
-
-### Do people use ClojureScript in production?
-Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
 
 ## Practical use
 ### What’s the debugging story like?
