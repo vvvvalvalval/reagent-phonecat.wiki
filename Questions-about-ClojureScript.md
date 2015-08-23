@@ -9,6 +9,7 @@ WIP, contributions welcome.
 * [… but I heard macros are bad practice, yielding code that is hard to reason about. Why use a language that supports them?](#-but-i-heard-macros-are-bad-practice-yielding-code-that-is-hard-to-reason-about-why-use-a-language-that-supports-them)
 * [Can I call JavaScript from ClojureScript?](#can-i-call-javascript-from-clojurescript)
 * [Can I use existing JavaScript libraries from ClojureScript?](#can-i-use-existing-javascript-libraries-from-clojurescript)
+* [How does ClojureScript compare to the newer ECMAScript versions?](#how-does-clojurescript-compare-to-the-newer-ecmascript-versions)
 
 [Ecosystem](#ecosystem)
 
