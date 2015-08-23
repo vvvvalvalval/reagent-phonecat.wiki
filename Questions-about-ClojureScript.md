@@ -16,6 +16,7 @@ WIP, contributions welcome.
 * [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
 * [What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)](#what-frameworks-are-there-for-clojurescript--like-angularjs-backbone-ember-etc)
 * [Do people use ClojureScript in production?](#do-people-use-clojurescript-in-production)
+* [Is ClojureScript mature/stable?]()
 
 [React and Flux](#react-and-flux)
 * [Does ClojureScript play well with React/Flux?](#does-clojurescript-play-well-with-reactflux-)
@@ -139,6 +140,17 @@ To get started on ClojureScript projects, the ClojureScript Wiki provides severa
 ### Do people use ClojureScript in production?
 Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
 
+### Is ClojureScript mature/stable?
+
+Arguably, ClojureScript is more mature than JavaScript in several respects, which is still searching for itself as a language.
+
+Clojure was carefully designed for several years before being made available to the public in 2008. When ClojureScript came out in 2011, Clojure had been tested and proven for several years on the JVM. This, along with the combination of Clojure's focus on simplicity and the fact that macros eliminate many difficult language design decisions, has led Clojure as a language to reach stability very early.
+
+In contrast, JavaScript was designed in a matter of weeks, and it is well known that JavaScript is still going through significant transformations to mitigate the shortcomings that came out of this hastiness.
+
+Of course, the language is not everything, and the ClojureScript library ecosystem will go through important transformations in the coming years. But one should note that this is happening in the JavaScript ecosystem as well, as shown by the massive adoption of paradigm -shifting libraries like React and Falcor, and the changes undergoing application platforms and requirements.
+
+This seems to show that JavaScript offers no stability advantages over ClojureScript.
 
 ## React and Flux
 
