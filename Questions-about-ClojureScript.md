@@ -34,7 +34,7 @@ WIP, contributions welcome.
 
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
-*'Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?'*
+> Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?
 
 Actually, you *can* change immutable data structures, it’s just that ‘change’ does not mean the same thing. In this case, changing means making a *new* data structure, that has some differences to the one you started with.
 
