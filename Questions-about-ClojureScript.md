@@ -9,7 +9,6 @@ WIP, contributions welcome.
 * [… but I heard macros are bad practice, yielding code that is hard to reason about. Why use a language that supports them?](#-but-i-heard-macros-are-bad-practice-yielding-code-that-is-hard-to-reason-about-why-use-a-language-that-supports-them)
 * [Can I call JavaScript from ClojureScript?](#can-i-call-javascript-from-clojurescript)
 * [Can I use existing JavaScript libraries from ClojureScript?](#can-i-use-existing-javascript-libraries-from-clojurescript)
-* [Does ClojureScript work in old browsers?](#does-clojurescript-work-in-old-browsers)
 
 [Ecosystem](#ecosystem)
 
@@ -31,6 +30,7 @@ WIP, contributions welcome.
 [Platform](#platform)
 * [Can I run ClojureScript on the server-side, and share logic between server and client?](#can-i-run-clojurescript-on-the-server-side-and-share-logic-between-server-and-client)
 * [Can I make isomorphic applications with ClojureScript?](#can-i-make-isomorphic-applications-with-clojurescript)
+* [Does ClojureScript work in old browsers?](#does-clojurescript-work-in-old-browsers)
 
 [Practical use](#practical-use)
 * [What's the debugging story like?](#whats-the-debugging-story-like)
@@ -118,9 +118,6 @@ You can also write functions in ClojureScript and call them from JavaScript.
 ### Can I use existing JavaScript libraries from ClojureScript?
 Yes, for example many ClojureScript developers use libraries like React or d3.
 
-### Does ClojureScript work in old browsers?
-ClojureScript compiles to ES3-compliant code. It requires less discipline to write portable code in ClojureScript than in vanilla JS.
-
 
 ## Ecosystem
 ### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
@@ -190,6 +187,10 @@ Which brings us to:
 ### Can I make isomorphic applications with ClojureScript?
 
 [Various](https://www.paren.com/posts/isomorphic-clojure-part-1) [Proofs of concept](http://blog.sparrho.com/post/111401717082/introducing-supper-making-om-isomorphic) have been published towards this goal, but currently there are no ready-made library solutions like Fluxible for this problem.
+
+### Does ClojureScript work in old browsers?
+ClojureScript compiles to ES3-compliant code. It requires less discipline to write portable code in ClojureScript than in vanilla JS.
+
 
 ## Practical use
 ### What’s the debugging story like?
