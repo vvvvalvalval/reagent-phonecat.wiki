@@ -19,7 +19,6 @@ WIP, contributions welcome.
 
 * [Are there good editors for ClojureScript?](#are-there-good-editors-for-clojurescript)
 * [Are there build tools for ClojureScript?](#are-there-build-tools-for-clojurescript)
-* [What's the debugging story like?](#whats-the-debugging-story-like)
 * [I don’t feel very good about ClojureScript relying on Google Closure.](#i-dont-feel-very-good-about-clojurescript-relying-on-google-closure)
 
 [Learning ClojureScript](#learning-clojurescript)
@@ -32,9 +31,10 @@ WIP, contributions welcome.
 * [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
 * [What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)](#what-frameworks-are-there-for-clojurescript--like-angularjs-backbone-ember-etc)
 * [Do people use ClojureScript in production?](#do-people-use-clojurescript-in-production)
+
+[Practical usage](#practical-usage)
+* [What's the debugging story like?](#whats-the-debugging-story-like)
 * [ClojureScript looks nice in theory, but does it ‘just work’?](#clojurescript-looks-nice-in-theory-but-does-it-just-work)
-
-
 
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
@@ -143,40 +143,6 @@ Yes. Most ClojureScript developers use Leiningen to manage ClojureScript, which 
 
 In particular, ClojureScript with Figwheel is arguably the state-of-the-art of interactive front-end development, thanks to live code reloading and the ClojureScript REPL.
 
-### What’s the debugging story like?
-[Source maps](https://github.com/clojure/clojurescript/wiki/Source-maps) support is very good, in particular it can map to production code. Whenever you see an error or a log, you can navigate to the source ClojureScript file from your browser.
-
-In addition to this, live code reloading and REPL-based development give you access to your program while it’s running, enabling you to manually test and change your code with a very tight feedback loop. 
-
-Following functional programming principles generally makes your code much easier to test and debug, because pure functions don’t require you to set up any state for re-creating bug conditions.
-
-**Icing on the cake:** Macros help you here too. A typical JavaScript debugging technique is to insert `console.log` calls in the middle of your code, but this quickly gets tedious and intrusive.
-
-For example, let’s assume you have this code, and suspect the myFun function is faulty:
-
-```javascript
-var result = x + myFun(y);
-```
-
-What you would have to do is:
-
-```javascript
-var z = myFun(y);
-console.log(“myFun(y) : “, z);
-var result = x + z;
-```
-
-In ClojureScript, you can use a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
-```clojure
-(let [result (+ x (myFun y))])
-```
-would become:
-```clojure
-(let [result (+ x (spy (myFun y)))])
-```
-
-and you would see the same information in the console.
-
 ### I don’t feel very good about ClojureScript relying on Google Closure.
 Google Closure offers compelling advantages for front-end JavaScript developers:
 
@@ -215,5 +181,49 @@ You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This i
 ### Do people use ClojureScript in production?
 Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
 
+## Practical usage
+### What’s the debugging story like?
+[Source maps](https://github.com/clojure/clojurescript/wiki/Source-maps) support is very good, in particular it can map to production code. Whenever you see an error or a log, you can navigate to the source ClojureScript file from your browser.
+
+In addition to this, live code reloading and REPL-based development give you access to your program while it’s running, enabling you to manually test and change your code with a very tight feedback loop. 
+
+Following functional programming principles generally makes your code much easier to test and debug, because pure functions don’t require you to set up any state for re-creating bug conditions.
+
+**Icing on the cake:** Macros help you here too. A typical JavaScript debugging technique is to insert `console.log` calls in the middle of your code, but this quickly gets tedious and intrusive.
+
+For example, let’s assume you have this code, and suspect the myFun function is faulty:
+
+```javascript
+var result = x + myFun(y);
+```
+
+What you would have to do is:
+
+```javascript
+var z = myFun(y);
+console.log(“myFun(y) : “, z);
+var result = x + z;
+```
+
+In ClojureScript, you can use a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
+```clojure
+(let [result (+ x (myFun y))])
+```
+would become:
+```clojure
+(let [result (+ x (spy (myFun y)))])
+```
+
+and you would see the same information in the console.
+
 ### ClojureScript looks nice in theory, but does it ‘just work’?
 In many people’s opinion, more so than JavaScript :). The language semantics are less slippery, and the tooling is now mature enough to be used without worry.
+
+### Is ClojureScript slow?
+> Obviously, since ClojureScript is abstractions on top of JavaScript, it must be slower, especially because of persistent data structures.
+
+Actually, the creators of ClojureScript had the pleasant surprise that JavaScript features is a very natural and direct foundation for ClojureScript's semantics (for instance, ClojureScript functions are regular JavaScript functions; ClojureScript protocols map to JavaScript prototypes in a very straightforward way). As a result, ClojureScript is quite fast.
+
+ClojureScript's persistent data structures are obviously slower than JavaScript arrays and objects, but not as much as you'd think, because they were not implemented in a naive way (it's not cloning or copy-on-write). Here's a [benchmark](https://github.com/swannodette/mori/wiki/Benchmarking) to give you an idea.
+
+In addition, persistent data structures allow for global optimizations that are not possible with mutable data structures. In particular, ClojureScript has been known to significantly improve the performance of React apps by using persistent data structures for caching (http://swannodette.github.io/2013/12/17/the-future-of-javascript-mvcs/).
