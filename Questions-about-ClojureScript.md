@@ -25,6 +25,7 @@ WIP, contributions welcome.
 
 * [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
 * [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
+
 [Ecosystem](#ecosystem)
 
 * [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
