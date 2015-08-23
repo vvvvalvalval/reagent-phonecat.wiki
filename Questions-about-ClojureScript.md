@@ -141,8 +141,13 @@ You don’t have this impediment when using Google Closure from ClojureScript, b
 ## Learning ClojureScript
 
 ### Is ClojureScript hard to learn?
-This varies significantly depending on your background.
-Conceptually, you need to learn fewer things in ClojureScript than in JavaScript to get productive. The building blocks of your programs are quite similar (functions and data structures), and you don’t have to learn to avoid all the traps of JavaScript. 
+This varies significantly depending on people’s programming experience and aptitudes.
+
+If you’re a JavaScript developer, you’re in a good starting place to learn Clojure(Script) - more so than if you program in a classical language such as Ruby or Java - because JavaScript has already educated you to first-class functions, dynamic typing, conveying information with data structures (not classes), and organizing your code in namespaces (not class hierarchies).
+
+Conceptually, you need to learn fewer things in ClojureScript that in JavaScript to get productive, because you don’t have to learn to avoid all the traps of JavaScript. The REPL and the fact that documentation is included in the language play a critical role in speeding up the learning process.
+
+In all likelihood, the big challenge will not be to assimilate new concepts, but to forget old ones. As Yoda put it: ‘You must unlearn what you have learned [about imperative and object-oriented paradigms]’; this makes it harder for experienced programmers. Having said that, if you’ve been developing with JavaScript in a near-to-functional style (as advocated e.g by Douglas Crockford), this won’t really be a problem.
 
 ### Is it only suitable for academics?
 
