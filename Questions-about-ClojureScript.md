@@ -118,6 +118,11 @@ You can also write functions in ClojureScript and call them from JavaScript.
 ### Can I use existing JavaScript libraries from ClojureScript?
 Yes, for example many ClojureScript developers use libraries like React or d3.
 
+### How does ClojureScript compare to the newer ECMAScript versions?
+> ES2015, ES7, etc. bring a lot of expressiveness to JavaScript (arrows, generators, destructuring, ...) while addressing several of its shortcomings and deficiencies (modules, block scope, ...). Does this not make languages like ClojureScript pointless?
+
+**TBD.**
+
 
 ## Ecosystem
 ### What’s ClojureScript's equivalent of Underscore.js / Lodash ?
