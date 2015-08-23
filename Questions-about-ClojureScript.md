@@ -25,16 +25,16 @@ WIP, contributions welcome.
 
 * [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
 * [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
-
 [Ecosystem](#ecosystem)
 
 * [What’s ClojureScript's equivalent of Underscore.js / Lodash ?](#whats-clojurescripts-equivalent-of-underscorejs--lodash-)
 * [What frameworks are there for ClojureScript ? (like AngularJs, Backbone, Ember etc.)](#what-frameworks-are-there-for-clojurescript--like-angularjs-backbone-ember-etc)
 * [Do people use ClojureScript in production?](#do-people-use-clojurescript-in-production)
 
-[Practical usage](#practical-usage)
+[Practical use](#practical-use)
 * [What's the debugging story like?](#whats-the-debugging-story-like)
 * [ClojureScript looks nice in theory, but does it ‘just work’?](#clojurescript-looks-nice-in-theory-but-does-it-just-work)
+* [Is ClojureScript slow?](#is-clojurescript-slow)
 
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
@@ -181,7 +181,7 @@ You won’t find an equivalent of AngularJs or Backbone in ClojureScript. This i
 ### Do people use ClojureScript in production?
 Yes [they do](https://github.com/clojure/clojurescript/wiki/Companies-Using-ClojureScript).
 
-## Practical usage
+## Practical use
 ### What’s the debugging story like?
 [Source maps](https://github.com/clojure/clojurescript/wiki/Source-maps) support is very good, in particular it can map to production code. Whenever you see an error or a log, you can navigate to the source ClojureScript file from your browser.
 
