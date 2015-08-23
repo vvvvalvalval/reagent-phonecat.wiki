@@ -84,7 +84,7 @@ More profoundly, macros make it trivial to separate 2 important concerns: making
 
 But macros are not merely a means of eliminating tedium. By letting you extend and manipulate the syntax of ClojureScript, they enable you to import new paradigms to your programs.
 
-Macros in ClojureScript make it possible to add these “features” to ClojureScript *à la carte, **as libraries***:
+Macros in ClojureScript make it possible to add these “features” to ClojureScript *à la carte, as libraries *:
 
 * [Golang-style CSPs](https://github.com/clojure/core.async) and ‘go-routines’ for asynchrony
 * OCaml-style [pattern matching](https://github.com/clojure/core.match)
@@ -145,7 +145,9 @@ This varies significantly depending on your background.
 Conceptually, you need to learn fewer things in ClojureScript than in JavaScript to get productive. The building blocks of your programs are quite similar (functions and data structures), and you don’t have to learn to avoid all the traps of JavaScript. 
 
 ### Is it only suitable for academics?
+
 *I heard functional programming is only accessible to people who have a Ph.D.*
+
 You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
 
 ## Ecosystem
