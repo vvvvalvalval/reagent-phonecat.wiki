@@ -240,7 +240,7 @@ console.log(“myFun(y) : “, z);
 var result = x + z;
 ```
 
-In ClojureScript, you can use a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
+In ClojureScript, you can define a `spy` macro that does the same thing in a very lightweight manner. So the equivalent ClojureScript code:
 ```clojure
 (let [result (+ x (myFun y))])
 ```
