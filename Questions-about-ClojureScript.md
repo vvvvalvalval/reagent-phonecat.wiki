@@ -2,6 +2,8 @@ This page aims at answering some concerns JavaScript developers may have regardi
 
 WIP, contributions welcome.
 
+**You can suggest new questions, and comment on the provided answers [here](http://goo.gl/forms/dIAPRL9TE5).**
+
 [Language features and semantics](#language-features-and-semantics)
 
 * [Why on Earth would immutable collections be better than regular collections?](#why-on-earth-would-immutable-collections-be-better-than-regular-collections)
