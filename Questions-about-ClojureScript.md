@@ -158,13 +158,13 @@ Of course, the language is not everything, and the ClojureScript library ecosyst
 
 ### Does ClojureScript play well with React/Flux ?
 
-Yes, almost everyone in the ClojureScript community uses React because of the deep synergies it has with functional programming.
+Yes, almost everyone in the ClojureScript community uses React because of the deep synergies it has with functional programming as embodied by ClojureScript. In fact, a lot of ClojureScript programmers think of ClojureScript as the best way to leverage React.
 
 The rich collections library, advanced control flow operators (such as `cond`, `case`, `when`, `let`, `if-let`, pattern matching etc.), and the fact that *everything is an expression* enable you to write rendering functions in a very direct and declarative way (you won’t have to lay out a bunch of intermediary variables).
 
 Flux is very straightforward to implement in ClojureScript, thanks to the combination of persistent data structures and managed references (atoms). This is part of the raison d'être of influential libraries like [Om](https://github.com/omcljs/om).
 
-In many respects, the React/Flux community is only catching up with ClojureScript, by progressively adopting immutable data structures, the ‘all state in one place’ principle, and other functional techniques. 
+In many respects, ClojureScript is leading the way for the wider React/Flux community, as shown by the progressive adoption of immutable data structures, the ‘all state in one place’ principle, and other functional techniques. 
 
 ### Can I re-use React components in ClojureScript?
 Yes! Besides the fact that you can just use React in ClojureScript, the most popular ClojureScript wrappers to React (Om, Reagent and Quiescent) all let you include React components without any effort.
