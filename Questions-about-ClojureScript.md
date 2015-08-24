@@ -46,6 +46,10 @@ WIP, contributions welcome.
 * [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
 * [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
 
+[Misc](#misc)
+
+* [I have another question!](#i-have-another-question)
+
 ## Language features and semantics
 ### Why on Earth would immutable collections be better than regular collections?
 > Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?
