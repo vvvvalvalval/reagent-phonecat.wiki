@@ -194,7 +194,7 @@ Dead-code elimination is a great convenience for the application developer, but 
 ## Platform
 ### Can I run ClojureScript on the server-side, and share logic between server and client?
 
-First, ClojureScript targets all major JavaScript engines. Therefore, you *can* run need on NodeJS.
+First, ClojureScript targets all major JavaScript engines. Therefore, you *can* run ClojureScript on NodeJS.
 
 However, you won't find many examples of ClojureScript for writing NodeJS servers. For a variety of reasons, people tend to prefer the original JVM Clojure on the server (the library ecosystem is more mature, and it does not force you to write asynchronous code).
 
