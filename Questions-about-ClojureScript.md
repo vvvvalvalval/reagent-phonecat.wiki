@@ -275,3 +275,11 @@ In all likelihood, the big challenge will not be to assimilate new concepts, but
 > I heard functional programming is only accessible to people who have a Ph.D.
 
 You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For 99% of the work you’ll be doing, the programming concepts you’ll need are those you’re already using in JavaScript (dynamic typing, functions, data structures).
+
+
+## Misc
+### I have another question!
+
+You can suggest additional questions for this FAQ [here](http://goo.gl/forms/dIAPRL9TE5).
+
+In the meantime, don't hesitate to reach out to the community on StackOverflow or on the [mailing list](https://groups.google.com/forum/#!forum/clojurescript), people are very friendly!
