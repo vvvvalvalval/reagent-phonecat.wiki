@@ -60,7 +60,20 @@ In JavaScript, you’re already doing this when working with strings, booleans, 
 
 So you should really not think of immutable data structures as constrained containers, but as *composite values*. 
 
-You should feel reassured by the fact that persistent data structures are hard to implement efficiently. There are some sophisticated algorithms doing the heavy lifting for you behind the scenes so you can have your cake and eat it too. This is similar to Garbage Collection: an algorithmic innovation which yields semantics that are less natural for computers and more natural for humans.
+You should feel reassured by the fact that persistent data structures are _hard_ to implement efficiently. There are some sophisticated algorithms doing the heavy lifting for you behind the scenes so you can have your cake and eat it too. This is similar to Garbage Collection: an algorithmic innovation which yields semantics that are less natural for computers and more natural for humans.
+
+> This is all nice, but how will programming with values make my life better?
+
+The most immediately visible benefit is that you will never have to use brittle techniques like defensive copying, cloning, etc., because you'll never have to worry about some other part of your code mutating your data from under you.
+
+Let's see a concrete example. Imagine you have a Person model in your web app, and a component that lets you edit and submit changes to the value of the Person's fields. When programming with values, it is trivial to achieve the following functionality:
+1. start editing from the current version of your model at some point in time
+2. when editing, have your modifications be only local to your editing component, without affecting the rest of your app
+3. conversely, have your app see changes to your model from an external source (e.g updates pushed from your API), while your local editing process still deals with the version it had started with
+4. support undos and redos while editing
+5. when submitting your changes, optimistically change the value of your model in your web app so that your changes are immediately visible, and revert them if the server comes back to you with an error.
+
+More deeply, there are strong reasons to believe that values are a much more natural fit than mutable data structures for making information systems. This is particularly true in network-intensive applications like web apps (values are what you get from / send over the wire; it's not like your AJAX call was going to give you a data structure that lets you mutate your database). There's a [talk](http://www.infoq.com/presentations/Value-Values) which makes an excellent case for values.
 
 ### What value do macros bring?
 A lot of people define macros as an easy way to customize the first steps of compilation. This is the kind of definition you understand only once you’ve used macros, so let’s explain it differently.
