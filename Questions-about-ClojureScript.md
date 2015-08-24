@@ -218,11 +218,9 @@ ClojureScript compiles to ES3-compliant code. It requires less discipline to wri
 
 ## Practical use
 ### What’s the debugging story like?
-[Source maps](https://github.com/clojure/clojurescript/wiki/Source-maps) support is very good, in particular it can map to production code. Whenever you see an error or a log, you can navigate to the source ClojureScript file from your browser.
+ClojureScript has excellent support for traditional JavaScript debugging techniques: you can set breakpoints in your source code, get ClojureScript stacktraces, etc. This is possible thanks to very well engineered source maps, which work even on production code with advanced minification.
 
-In addition to this, live code reloading and REPL-based development give you access to your program while it’s running, enabling you to manually test and change your code with a very tight feedback loop. 
-
-Following functional programming principles generally makes your code much easier to test and debug, because pure functions don’t require you to set up any state for re-creating bug conditions.
+In addition to this, REPL-driven development and hot-code reloading bring a whole new dimension to this, by enabling to test and modify stateful programs without erasing the conditions for a bug. 
 
 **Icing on the cake:** Macros help you here too. A typical JavaScript debugging technique is to insert `console.log` calls in the middle of your code, but this quickly gets tedious and intrusive.
 
