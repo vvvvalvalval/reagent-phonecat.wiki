@@ -57,6 +57,56 @@ WIP, contributions welcome.
 * [I have another question!](#i-have-another-question)
 
 ## Language features and semantics
+
+### I’ll never get used to the syntax!
+Indeed, transitioning from JavaScript syntax to Clojure syntax is **_daunting_**:
+
+JavaScript:
+
+```javascript
+myFun(x, y, z);
+```
+
+ClojureScript:
+
+```clojure
+(myFun x y z)
+```
+
+You need to move one parenthesis from one side of the operator to the other, and remove the commas and semicolons. 
+
+Clojure’s syntax (aka EDN - Extensible Data Notation) is what makes writing macros in Clojure practical. 
+
+It’s most likely unfamiliar to you, but it’s not unnatural. Once you get use to it, you’ll find it has more regularity and less clutter than JavaScript.
+
+This is fun, let’s do this again for data structure literals:
+
+JavaScript:
+
+```javascript
+{a : “b”,
+ c : [d, e]}
+```
+ClojureScript:
+
+```clojure
+{:a “b"
+ :c [d e]}
+```
+
+As you can see, the main difference is you get rid of commas and columns.
+
+Interestingly, although it does not seem like much, this has big implications on one important part of web programming: HTML templating.
+
+Clojure’s data notation is so conveniently lightweight that several Clojure libraries use them to embed HTML templating in the language:
+
+```clojure
+[:div.text-right
+  [span “Click here: "] 
+  [:button {:class “btn" :on-click #(do something)} “Click me!"]]
+```
+
+
 ### Why on Earth would immutable collections be better than regular collections?
 > Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?
 
