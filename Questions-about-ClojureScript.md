@@ -58,55 +58,6 @@ WIP, contributions welcome.
 
 ## Language features and semantics
 
-### I’ll never get used to the syntax!
-Indeed, transitioning from JavaScript syntax to Clojure syntax is **_daunting_**:
-
-JavaScript:
-
-```javascript
-myFun(x, y, z);
-```
-
-ClojureScript:
-
-```clojure
-(myFun x y z)
-```
-
-You need to move one parenthesis from one side of the operator to the other, and remove the commas and semicolons. 
-
-Clojure’s syntax (aka EDN - Extensible Data Notation) is what makes writing macros in Clojure practical. 
-
-It’s most likely unfamiliar to you, but it’s not unnatural. Once you get use to it, you’ll find it has more regularity and less clutter than JavaScript.
-
-This is fun, let’s do this again for data structure literals:
-
-JavaScript:
-
-```javascript
-{a : “b”,
- c : [d, e]}
-```
-ClojureScript:
-
-```clojure
-{:a “b"
- :c [d e]}
-```
-
-As you can see, the main difference is you get rid of commas and columns.
-
-Interestingly, although it does not seem like much, this has big implications on one important part of web programming: HTML templating.
-
-Clojure’s data notation is so conveniently lightweight that several Clojure libraries use them to embed HTML templating in the language:
-
-```clojure
-[:div.text-right
-  [span “Click here: "] 
-  [:button {:class “btn" :on-click #(do something)} “Click me!"]]
-```
-
-
 ### Why on Earth would immutable collections be better than regular collections?
 > Immutable data structures are like regular data structures, except that they cannot change. So what reason is there to prefer them, since they obviously have less capabilities?
 
@@ -189,6 +140,54 @@ Indeed, even in the ClojureScript community it is considered bad style to use a 
 But from time to time, you need to make a conceptual leap that only macros can achieve, because the tedium in the syntax cannot be mitigated with functions, or because it requires code analysis.
 
 Macros are like planes. You don’t want to take a plane everyday to go to work. But from time to time, planes allow you to reach another continent in a matter of hours, so we’re glad we have them.
+
+### I’ll never get used to the syntax!
+Indeed, transitioning from JavaScript syntax to Clojure syntax is **_daunting_**:
+
+JavaScript:
+
+```javascript
+myFun(x, y, z);
+```
+
+ClojureScript:
+
+```clojure
+(myFun x y z)
+```
+
+You need to move one parenthesis from one side of the operator to the other, and remove the commas and semicolons. 
+
+Clojure’s syntax (aka EDN - Extensible Data Notation) is what makes writing macros in Clojure practical. 
+
+It’s most likely unfamiliar to you, but it’s not unnatural. Once you get use to it, you’ll find it has more regularity and less clutter than JavaScript.
+
+This is fun, let’s do this again for data structure literals:
+
+JavaScript:
+
+```javascript
+{a : “b”,
+ c : [d, e]}
+```
+ClojureScript:
+
+```clojure
+{:a “b"
+ :c [d e]}
+```
+
+As you can see, the main difference is you get rid of commas and columns.
+
+Interestingly, although it does not seem like much, this has big implications on one important part of web programming: HTML templating.
+
+Clojure’s data notation is so conveniently lightweight that several Clojure libraries use them to embed HTML templating in the language:
+
+```clojure
+[:div.text-right
+  [span “Click here: "] 
+  [:button {:class “btn" :on-click #(do something)} “Click me!"]]
+```
 
 ### Can I call JavaScript from ClojureScript?
 ClojureScript has very good JavaScript interoperability. ClojureScript function are regular JavaScript functions. The language provides primitives to access native browser objects, access and set properties of objects, create and manipulate JavaScript objects and arrays, and call any JavaScript function or method.
