@@ -48,6 +48,7 @@ WIP, contributions welcome.
 
 [Misc](#misc)
 
+* [This all seems too good to be true...](#this-all-seems-too-good-to-be-true)
 * [I have another question!](#i-have-another-question)
 
 ## Language features and semantics
