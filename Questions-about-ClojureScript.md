@@ -46,6 +46,11 @@ WIP, contributions welcome.
 * [Is ClojureScript hard to learn?](#is-clojurescript-hard-to-learn)
 * [Is it only suitable for academics?](#is-it-only-suitable-for-academics)
 
+[Community](#community)
+
+* [Is there a community? How is it?](#is-there-a-community-how-is-it)
+* [Is the ClojureScript community pragmatic?](#is-the-clojurescript-community-pragmatic)
+
 [Misc](#misc)
 
 * [This all seems too good to be true...](#this-all-seems-too-good-to-be-true)
