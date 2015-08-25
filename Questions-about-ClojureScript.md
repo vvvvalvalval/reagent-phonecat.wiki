@@ -312,7 +312,7 @@ What characterizes the Clojure(Script) community is its combination of pragmatis
 ### Is the ClojureScript community pragmatic?
 > I’m wondering if the Clojure people are not just in love with some elegant ideas, without being lucid about their actual added value in the real world.
 
-Most people in the Clojure community went through a sort of epiphany when exposed to the ideas of its creator (notably through some excellent talks), and felt greatly rewarded when adopting them. As a consequence, we can sometimes be enthusiastic to the point we don’t seem very objective.
+Most people in the Clojure community went through a sort of epiphany when exposed to the ideas of its creator (notably through some excellent talks like [Simple Made Easy](http://www.infoq.com/presentations/Simple-Made-Easy) and [The Value of Values](http://www.infoq.com/presentations/Value-Values)), and felt greatly rewarded when adopting their incarnation in Clojure. As a consequence, we can sometimes be enthusiastic to the point we don’t seem very objective.
 
 But you should know that practicality and pragmatism have always been core values of Clojure, which motivated fundamental decisions like targeting the popular platforms which are the JVM and JavaScript runtimes, as well as the design decisions of sacrificing some functional purity as compared to other languages. You can tell that the Clojure community has kept true to this spirit by all the efforts they have put in developing practical tools and extending Clojure’s reach to a broad spectrum of platforms.
 
