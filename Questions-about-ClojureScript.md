@@ -296,6 +296,11 @@ You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For
 
 
 ## Misc
+
+### This all seems too good to be true...
+
+Clojure is based on the fundamental belief that aiming for simplicity can dramatically empower programmers. The counter-intuitive implication is that getting rid of sophisticated tools and techniques will actually make you more effective. You won’t believe it until you experience it.
+
 ### I have another question!
 
 You can suggest additional questions for this FAQ [here](http://goo.gl/forms/dIAPRL9TE5).
