@@ -353,7 +353,7 @@ You don’t need to know Category Theory, Monads, etc. to use ClojureScript. For
 ## Community
 
 ### Is there a community? How is it?
-There is, and it’s growing fast. Actually, the community is often what people love most about Clojure. The Slack and various mailing lists are very active, and people are very reactive whenever you need help.
+There is, and it’s growing fast. Actually, the community is often what people love most about Clojure. The Slack and various mailing lists are very active, and people are very responsive whenever you need help.
 
 What characterizes the Clojure(Script) community is its combination of pragmatism, inventiveness, high quality standards, and wise leadership.
 
