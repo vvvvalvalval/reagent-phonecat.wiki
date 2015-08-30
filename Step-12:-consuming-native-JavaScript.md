@@ -229,3 +229,9 @@ Reagent provides us a `reagent.core/create-class` function to do this:
      ]))
 
 ```
+
+Note that our phone-detail-cpnt no longer needs to be stateful (jQuery manages the necessary state now).
+
+### Experiments
+
+Try to put back the thumbnails in the phone details, so that when you click on a thumbnail it causes the Carousel to transition to the appropriate slide (using the `.carousel(number)` [method](http://getbootstrap.com/javascript/#carouselnumber)).
