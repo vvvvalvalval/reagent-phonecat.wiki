@@ -133,7 +133,7 @@ We don't *have* to have these requirements on routing, but this lets us apprecia
 
 ## Error management
 
-Now let's handle failure.
+Now let's start dealing with failure.
 
 JavaScript (and ClojureScript) provides [Errors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) to deal with failure, but they're essentially a synchronous mechanism, and they fall short when we want to do asynchronous control flow. This is why, for example, Promises implementation tend to provide *ad hoc* error management functionality like `.catch` and `.finally` methods.
 
