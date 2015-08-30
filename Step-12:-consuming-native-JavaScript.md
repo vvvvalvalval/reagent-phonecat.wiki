@@ -164,3 +164,68 @@ And the corresponding CSS :
   to { opacity: 0; }
 }
 ```
+
+## Calling a jQuery plugin
+
+We'll go even further in interop by using a jQuery plugin in our views. We'll replace the pictures in our phone details page with a [Bootstrap Carousel](http://getbootstrap.com/javascript/#carousel).
+
+Wrapping a jQuery plugin requires us to get closer the the React/DOM metal than what we've seen so far. To do this, we must declare a React component in a way more similar to what JavaScript React developers usually do: defining a React class with [lifecycle methods](https://facebook.github.io/react/docs/component-specs.html#lifecycle-methods), in our case using the lifecycle methods to access the native DOM. 
+
+Reagent provides us a `reagent.core/create-class` function to do this: 
+
+```clojure
+
+(declare ;; here we declare our components to define their in an order that feels natural.  
+  ;; ...
+      phone-detail-cpnt
+        phone-carousel
+  )
+
+;; ...
+
+(def phone-carousel
+  (rg/create-class 
+    ;; we can still use our classic Reagent API for the rendering function.
+    {:reagent-render 
+     (fn [images]
+       [:div {:id "phone-pictures-carousel" :class "carousel slide"}
+        [:ol {:class "carousel-indicators"}
+         (->> images 
+           (map-indexed (fn [i _]
+                          ^{:key i} [:li {:data-target "#phone-pictures-carousel" :data-slide-to (str i) :class (when (= i 0) "active")}]))
+           doall)]
+        
+        [:div {:class "carousel-inner" :role "listbox"}
+         (->> images 
+           (map-indexed (fn [i img]
+                          ^{:key i} [:div {:class (str "item " (when (= i 0) "active"))}
+                                     [:img.phone-carousel-img {:src img}]]))
+           doall)]
+      
+        [:a {:class "left carousel-control" :href "#phone-pictures-carousel" :role "button" :data-slide "prev"}
+         [:span {:class "glyphicon glyphicon-chevron-left" :aria-hidden "true"}]
+         [:span {:class "sr-only"} "Previous"]]
+        [:a {:class "right carousel-control" :href "#phone-pictures-carousel" :role "button" :data-slide "next"}
+         [:span {:class "glyphicon glyphicon-chevron-right" :aria-hidden "true"}]
+         [:span {:class "sr-only"} "Next"]]
+        ])
+     
+     ;; once the component is mounted onto the DOM, we can use this lifecycle method to access the native DOM
+     :component-did-mount (fn [this]
+                            (let [e (js/jQuery (rg/dom-node this))]
+                              (-> e (aget "carousel") (.call e)) ;; this looks awkward, but is necessary for advanced compilation. We could not have written (.carousel d), it would have failed in advanced compilation.
+                              ))
+     }))
+
+;; ...
+
+(defn phone-detail-cpnt [phone]
+  (let [{:keys [images name description availability additionalFeatures]
+         ;; ...
+         } phone]
+    [:div
+     [:span.phone-carousel-container [phone-carousel images]]
+     ;; ...
+     ]))
+
+```
