@@ -6,7 +6,7 @@ In this step, we'll add some animations over our components. It will be the occa
 
 You need a basic understanding of React to read this section.
 
-React provides an addon for animations, which exposes a component named `CSSTransitionGroup`. We'll use it to animate our phones list and page transitions.
+React provides an [addon](https://facebook.github.io/react/docs/animation.html) for animations, which exposes a component named `CSSTransitionGroup`. We'll use it to animate our phones list and page transitions.
 
 First, we'll add React with Addons to our dependencies:
 
