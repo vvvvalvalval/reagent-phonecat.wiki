@@ -189,18 +189,20 @@ Now let's use this to make our application code more robust. First, we'll redefi
                         :handler (fn [[ok r :as data]]
                                    (if ok
                                      (a/put! =resp= r)
+
+                                     ;; HERE
                                      (a/put! =resp= (ex-info "AJAX error" {:request opts :response r}))
                                      ))
                         ))
     =resp=))
 
-;; ... and load-page-data as well
+;; ... and load-page-data as well:
 
 (defmulti load-page-data "Loads data for a page and returns a function with which to swap! the application state"
   (fn [page params] page))
 
 (defmethod load-page-data :phones
-  [_ _] (go-safe
+  [_ _] (go-safe ;; LOOK HERE we use `go-safe` instead of `go`, and `<?` instead of `<!`
           (let [phones (<? (fetch-phones-list))]
             #(assoc % :phones phones)
             )))
@@ -223,8 +225,8 @@ Now all that's left to do is to catch and handle the Error in the routing logic 
                 new-last-path (cond
                                 (nil? page) (do (.replaceToken h last-path) ;; route does not exist, fall back to last page
                                                 last-path)
-                                :else (try
-                                        (let [change-data (<? (load-page-data page params))]
+                                :else (try ;; LOOK HERE now we can use a try-catch
+                                        (let [change-data (<? (load-page-data page params))] ;; LOOK HERE we use <? instead of <!
                                           (swap! state change-data)
                                           (reset! navigational-state nav) ;; success, the data has loaded, we can set the navigational state to its new value
                                           next-path)
