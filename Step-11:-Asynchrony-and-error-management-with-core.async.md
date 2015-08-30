@@ -4,7 +4,7 @@ Our application works as is, but it's not very robust:
 
 In typical JavaScript applications, these concerns are adressed through the use of promises. We'll see how we can deal with this using the `core.async` library, which is currently more popular than promises in the Clojure community.
 
-## Asynchronous management
+## Asynchronous control flow
 
 If you don't know how core.async works, I recommend watching this [webinar](http://go.cognitect.com/core_async_webinar_recording).
 
