@@ -36,15 +36,15 @@ Now let's see how we can use this to add some movement animation to our list of 
 
 ;; ...
 
-(defn phones-list "An unordered list of phones" 
+(defn <phones-list> "An unordered list of phones"
   [phones-list search order-prop]
   [:ul.phones
    [CSSTransitionGroup {:transition-name "phone-listing"} ;; we wrap our phones list in the CSSTransitionGroup component
-    (for [phone (->> phones-list 
-                 (filter #(matches-search? search %))
-                 (sort-by order-prop))]
-     ^{:key (:name phone)} [phone-item phone]
-     )]])
+    (for [phone (->> phones-list
+                     (filter #(matches-search? search %))
+                     (sort-by order-prop))]
+      ^{:key (:id phone)} [<phone-item> phone]
+      )]])
 ```
 
 Thanks to `reagent.core/adapt-react-class`, we can put the `CSSTransitionGroup` in our Reagent rendering function; note that the first argument to `CSSTransitionGroup` must be a map that corresponds to the React _Props_ passed to the component.
@@ -92,20 +92,22 @@ How does `CSSTransitionGroup` work? It will watch it's children nodes and add `.
 Let's do this again, this time we'll add a fade-out/fade-in transition when we change pages:
 
 ```clojure
-(defn top-cpnt []
+(defn <top-cpnt> []
   (let [{:keys [page params]} @navigational-state]
     [:div.container-fluid
      [:div.view-container
       [CSSTransitionGroup {:transition-name "view-frame"}
        (case page
-         :phones ^{:key :phones} [phones-list-page]
+         :phones ^{:key :phones} [<phones-list-page>]
          :phone (let [phone-id (:phone-id params)]
-                  ^{:key :phone} [phone-page phone-id])
+                  ^{:key :phone} [<phone-page> phone-id])
          ^{:key :not-found} [:div "This page does not exist"]
-       )]]]))
+         )
+       ]]
+   ]))
 ```
 
-Notice how we specify the `:key` metadata to our child components so that CSSTransitionGroup can track them.
+Notice how we specify the `:key` metadata to our child components so that `CSSTransitionGroup` can track them.
 
 And the corresponding CSS : 
 
@@ -170,7 +172,7 @@ And the corresponding CSS :
 
 We'll go even further in interop by using a jQuery plugin in our views. We'll replace the pictures in our phone details page with a [Bootstrap Carousel](http://getbootstrap.com/javascript/#carousel).
 
-Wrapping a jQuery plugin requires us to get closer the the React/DOM metal than what we've seen so far. To do this, we must declare a React component in a way more similar to what JavaScript React developers usually do: defining a React class with [lifecycle methods](https://facebook.github.io/react/docs/component-specs.html#lifecycle-methods), in our case using the lifecycle methods to access the native DOM. 
+Wrapping a jQuery plugin requires us to get closer the the React/DOM metal than what we've been so far. To do this, we must declare a React component in a way more similar to what JavaScript React developers usually do: defining a React class with [lifecycle methods](https://facebook.github.io/react/docs/component-specs.html#lifecycle-methods), in our case using the lifecycle methods to access the native DOM. 
 
 Reagent provides us a `reagent.core/create-class` function to do this: 
 
@@ -178,31 +180,31 @@ Reagent provides us a `reagent.core/create-class` function to do this:
 
 (declare ;; here we declare our components to define their in an order that feels natural.  
   ;; ...
-      phone-detail-cpnt
-        phone-carousel
+      <phone-detail-cpnt>
+        <phone-carousel>
   )
 
 ;; ...
 
-(def phone-carousel
-  (rg/create-class 
+(def <phone-carousel>
+  (rg/create-class
     ;; we can still use our classic Reagent API for the rendering function.
-    {:reagent-render 
+    {:reagent-render
      (fn [images]
        [:div {:id "phone-pictures-carousel" :class "carousel slide"}
         [:ol {:class "carousel-indicators"}
-         (->> images 
-           (map-indexed (fn [i _]
-                          ^{:key i} [:li {:data-target "#phone-pictures-carousel" :data-slide-to (str i) :class (when (= i 0) "active")}]))
-           doall)]
-        
+         (->> images
+              (map-indexed (fn [i _]
+                             ^{:key i} [:li {:data-target "#phone-pictures-carousel" :data-slide-to (str i) :class (when (= i 0) "active")}]))
+              doall)]
+
         [:div {:class "carousel-inner" :role "listbox"}
-         (->> images 
-           (map-indexed (fn [i img]
-                          ^{:key i} [:div {:class (str "item " (when (= i 0) "active"))}
-                                     [:img.phone-carousel-img {:src img}]]))
-           doall)]
-      
+         (->> images
+              (map-indexed (fn [i img]
+                             ^{:key i} [:div {:class (str "item " (when (= i 0) "active"))}
+                                        [:img.phone-carousel-img {:src img}]]))
+              doall)]
+
         [:a {:class "left carousel-control" :href "#phone-pictures-carousel" :role "button" :data-slide "prev"}
          [:span {:class "glyphicon glyphicon-chevron-left" :aria-hidden "true"}]
          [:span {:class "sr-only"} "Previous"]]
@@ -210,7 +212,7 @@ Reagent provides us a `reagent.core/create-class` function to do this:
          [:span {:class "glyphicon glyphicon-chevron-right" :aria-hidden "true"}]
          [:span {:class "sr-only"} "Next"]]
         ])
-     
+
      ;; once the component is mounted onto the DOM, we can use this lifecycle method to access the native DOM
      :component-did-mount (fn [this]
                             (let [e (js/jQuery (rg/dom-node this))]
@@ -220,18 +222,18 @@ Reagent provides us a `reagent.core/create-class` function to do this:
 
 ;; ...
 
-(defn phone-detail-cpnt [phone]
+(defn <phone-detail-cpnt> [phone]
   (let [{:keys [images name description availability additionalFeatures]
          ;; ...
          } phone]
     [:div
-     [:span.phone-carousel-container [phone-carousel images]]
+     [:span.phone-carousel-container [<phone-carousel> images]]
      ;; ...
      ]))
 
 ```
 
-Note that our phone-detail-cpnt no longer needs to be stateful (jQuery manages the necessary state now).
+Note that our `<phone-detail-cpnt>` no longer needs to be stateful (the jQuery carousel instance is the state holder now).
 
 ### Experiments
 
