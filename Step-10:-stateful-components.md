@@ -9,7 +9,7 @@ Reagent strives to make using React less tedious by hiding most of the lifecycle
 The general recipe for stateful components is as follows:
 
 ```clojure 
-(def my-stateful-component [x y]
+(def <my-stateful-component> [x y]
   (let [local-state (r/atom ...)]
     (do-some-initialization-stuff-with local-state)
     (fn rendering-fn []
@@ -24,7 +24,7 @@ You can find more examples of this on the [project page of Reagent](https://reag
 Using the method described above, let's give some local state to our `phone-detail-cpnt`:
 
 ```clojure
-(defn phone-detail-cpnt [phone]
+(defn <phone-detail-cpnt> [phone]
   (let [{:keys [images]} phone
         local-state (rg/atom {:main-image (first images)})]
     (fn [phone]
@@ -58,11 +58,11 @@ Notice anything? *The main picture does not change when you go from one page to 
 Actually, the solution to the above problem is a one-line change in the parent component: 
 
 ```clojure
-(defn phone-page [phone-id]
+(defn <phone-page> [phone-id]
   (let [phone-cursor (rg/cursor state [:phone-by-id phone-id])
         phone @phone-cursor]
     (cond 
-      phone ^{:key phone-id} [phone-detail-cpnt phone] ;; adding a :key property in the meta when calling our component
+      phone ^{:key phone-id} [<phone-detail-cpnt> phone] ;; adding a :key property in the meta when calling our component
       :not-loaded-yet [:div])))
 ```
 
