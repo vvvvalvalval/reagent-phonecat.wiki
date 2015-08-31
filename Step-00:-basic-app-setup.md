@@ -17,7 +17,7 @@ This uses the Figwheel Leiningen plugin to start a build process that:
  * watch your source files for changes, 
  * and start a ClojureScript REPL.
 
-If everything went well, you can now navigate to [http://localhost:3447](http://localhost:3447) to see the running application. You should see a white page with a minimalistic "Nothing here yet!" message on it.
+If everything went well, you can now navigate to [http://localhost:3447](http://localhost:3449) to see the running application. You should see a white page with a minimalistic "Nothing here yet!" message on it.
 
 Now go back to your terminal, where you should now see a ClojureScript REPL prompt:
 
