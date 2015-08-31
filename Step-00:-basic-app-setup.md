@@ -33,7 +33,7 @@ Now go back to your browser tab, and open the browser console. You should your m
 In order to provide you with a productive development environment, this initial project setup is quite big, and you're not at all expected to understand all of it. Let's do a quick tour of the parts that are most relevant to you:
 
 * `project.clj` : this file centralizes the project configuration, including dependencies, environment, profiles, build, etc. In this tutorial, we're only interested in the dependencies. You can see the `:dependencies` clause declares dependencies to the Clojure language, a handful of Clojure libraries to set up the web server, and some client-side dependencies (the BootStrap CSS library, the React Javascript library, and Reagent, which is a ClojureScript library).
-* `src/clj/reagent_phonecat/handler.clj` : among other things, this namespace defines the content of the (single!) HTML page that will be served for our app. Note that instead of HTML markup, it is coded with [Hiccup](https://github.com/weavejester/hiccup), a Clojure templating DSL which from which inspired Reagent.
+* `src/clj/reagent_phonecat/handler.clj` : among other things, this namespace defines the content of the (single!) HTML page that will be served for our app. Note that instead of HTML markup, it is coded with [Hiccup](https://github.com/weavejester/hiccup), a Clojure templating DSL which inspired Reagent.
 * `src/cljs/reagent_phonecat/core.cljs` : this is our ClojureScript source code, and this is where we'll be coding for the rest of this tutorial. Let's walk through it in more details.
 
 At the end of `core.cljs`, you can see an `init!` function definition:
