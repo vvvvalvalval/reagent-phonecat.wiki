@@ -1,4 +1,5 @@
 In this step, we'll add some animations over our components. It will be the occasion to call native JavaScript libraries from ClojureScript:
+
 1. We'll use React's CSSTransitionGroup to apply animations.
 2. We'll use BootStrap's Carousel, a jQuery plugin.
 
