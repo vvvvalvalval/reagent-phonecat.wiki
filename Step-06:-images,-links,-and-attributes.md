@@ -3,7 +3,7 @@ We'll make our highly-functional app more friendly by adding images, links and C
 Most of the changes are on the `phone-item` component:
 
 ```clojure
-(defn phone-item "An phone item component"
+(defn <phone-item> "An phone item component"
   [{:keys [name snippet id imageUrl] :as phone}]
   (let [phone-page-href (str "#/phones/" id)]
     [:li {:class "thumbnail"}
