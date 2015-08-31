@@ -7,8 +7,8 @@ I'm completely renovating this tutorial. The wiki is not quite finished yet. I'l
 This tutorial assumes:
 
 * you have some familiarity with Clojure(Script) syntax and semantics. If you don't, this [comparison with JavaScript](https://himera.herokuapp.com/synonym.html) may help you, as well as this [cheatsheet](http://cljs.info/cheatsheet/).
-* you have read the [Reagent home page](https://reagent-project.github.io/)
 * you have a basic understanding of how the browser works (HTML, CSS, JavaScript, AJAX, asynchrony, etc.)
+* having read the [Reagent home page](https://reagent-project.github.io/) me help you
 * prior knowledge of React may help, but is not mandatory (I'm the author and I have used Reagent before React)
 
 You **don't** need to have done the [original Angular tutorial](https://docs.angularjs.org/tutorial/step_00) to go through this one.
