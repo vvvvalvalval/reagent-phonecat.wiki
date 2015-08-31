@@ -1,8 +1,9 @@
-Although we are technically writing a Single Page App, we want to give our users the experience of having several pages between which they can navigate. What's more, we have the requirement that the page the users is currently seeing is reflected the URL, to leverage the browsers navigational features (i.e the view stays the same when you reload the tab, you can use the history, etc.). This is a classic requirement of SPAs, which is called ***routing***.
+Although we are technically writing a Single Page App, we want to give our users the experience of having several pages across which they can navigate. What's more, we have the requirement that the page the users is currently seeing is reflected the URL, to leverage the browsers navigational features (i.e the view stays the same when you reload the tab, you can use the history, etc.). This is a classic requirement of SPAs, which is called ***routing***.
 
 ## How does routing work ?
 
-There's 2 aspects to it:
+There are 2 aspects to it:
+
 1. Our application must have some 'navigational state', e.g state that says 'this is the page we're currently viewing'
 2. This navigational state is kept in sync with the URL of the browser tab.
 
@@ -12,18 +13,18 @@ Let's start with part 1.
 
 There will be 2 'pages' in our app:
 - a 'phones list' page, which we've already done.
-- a 'phone' page.
+- a 'phone details' page.
 
 First, let's update our state atom to account for navigational state:
 
 ```clojure
-(def state "Reagent atom that holds our global application state." 
+(defonce state
   (rg/atom {:phones []
             :search ""
             :order-prop :name
             
             :navigation {:page :phones ;; can be any one of #{:phones :phone}
-                         :param {}}
+                         :params {}}
             }))
 
 (def navigational-state (rg/cursor state [:navigation]))
@@ -31,42 +32,44 @@ First, let's update our state atom to account for navigational state:
 
 While we were at it, we put it in a cursor.
 
-We define each of our pages with a Reagent component. We'll put what we wrote in the previous step inside a `phones-list-page` component, and we'll make a minimalistic `phone-page` component for the phone page: 
+We define each of our pages with a Reagent component. We'll put what we wrote in the previous step inside a `<phones-list-page>` component, and we'll make a minimalistic `<phone-page>` component for the phone page: 
 
 ```clojure
 (require '[bidi.bidi :as b :include-macros true]) 
 
-(defn phones-list-page []
+(defn <phones-list-page> []
   (let [{:keys [phones search]} @state]
-    [:div.container-fluid
-     [:div.row
-      [:div.col-md-2 
-       [search-cpnt search]
-       [:br]
-       "Sort by:"
-       [order-prop-select]]
-      [:div.col-md-8 [phones-list phones search @order-prop-state]]
-      ]]))
+    [:div.row
+     [:div.col-md-2
+      [<search-cpnt> search]
+      [:br]
+      "Sort by:"
+      [<order-prop-select>]]
+     [:div.col-md-8 [<phones-list> phones search @order-prop-state]]
+     ]))
 
-(defn phone-page [phone]
+;; ...
+
+(defn <phone-page> [phone]
   [:div "TBD: detail view for " [:span (:id phone)]])
 ```
 
-We'll change our `top-cpnt` to contain some 'branching' (a.k.a *routing*) logic over the navigational state to decide which page to display:
+We'll change our `<top-cpnt>` to contain some 'branching' (a.k.a *routing*) logic over the navigational state to decide which page to display:
 
 ```clojure
 (defn- find-phone-by-id [phones phone-id]
   (->> phones (filter #(= (:id %) phone-id)) first))
 
-(defn top-cpnt []
+(defn <top-cpnt> []
   (let [{:keys [page params]} @navigational-state]
-    (case page
-      :phones-list [phones-list-page]
-      :phone (let [phone-id (:phone-id params)
-                   phone (find-phone-by-id (:phones @state) phone-id)]
-               [phone-page phone])
-      [:div "This page does not exist"]
-      )))
+    [:div.container-fluid
+     (case page
+       :phones [<phones-list-page>]
+       :phone (let [phone-id (:phone-id params)
+                    phone (find-phone-by-id (:phones @state) phone-id)]
+                [<phone-page> phone])
+       [:div "This page does not exist"]
+       )]))
 ```
 
 As you can see, we've defined a little helper function to find the phone data from the phone id.
@@ -79,7 +82,7 @@ If you've got a REPL going, feel free to use it to change the value of `navigati
 (reset! navigational-state {:current-page :phones :params {}}) ;; ... and back again
 ```
 
-Feeling the power of the REPL is always good for the spirit. Now that we know it works, we're ready for the second part.
+Feeling the power of the REPL is always good for our spirits. Now that we know it works, we're ready for the second part.
 
 ## Syncing with the URL
 
@@ -132,12 +135,12 @@ Now we'll use the Google Closure library to watch and set the URL, thanks to its
 ;; [...]
 
 
-(def h (History.))
+(defonce h (History.))
 
 (defn navigate-to! [routes nav]
   (.setToken h (nav-to-url routes nav)))
 
-(defn hook-browser-navigation! "Listen to navigation events and dispatches a route change accordingly through secretary."
+(defn hook-browser-navigation! "Listen to navigation events and updates the application state accordingly."
   [routes]
   (doto h
     (events/listen
@@ -161,3 +164,5 @@ Now we'll use the Google Closure library to watch and set the URL, thanks to its
   (hook-browser-navigation! routes)
   (mount-root))
 ```
+
+Similarly to `state`, our `History` object must be defined using `defonce`.
