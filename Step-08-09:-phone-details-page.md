@@ -1,6 +1,6 @@
 In this step, we'll make the detailed phone page. This will be an occasion to practice templating and data-loading a little more.
 
-(*Note*: I've merged in the Step 9 of the original tutorial, which introduced a dedicated AngularJS feature (filters) which is trivial in Reagent since you have all the expressivity of ClojureScript to describe your views in Reagent.)
+(*Note*: I've merged in the Step 9 of the original tutorial, which introduced a dedicated AngularJS feature (filters) which functionality is trivial to obtain in Reagent since you have all the expressivity of ClojureScript to describe your views.)
 
 ## Fetching the phone detail data
 
@@ -72,22 +72,22 @@ Our HTTP server now serves phones detail data at `GET /phones/<phone-id>.json`, 
 }
 ```
 
-So we know how to fetch the data, but where are we going to store it? In a classical AngularJS app, you would store it as view-local state, i.e in the controller. This would be equivalent of having local state in our `phone-page` component.
+So we know how to fetch the data, but where are we going to store it? In a classical AngularJS app, you would store it as view-local state, i.e in the controller. This would be equivalent of having local state in our `<phone-page>` component.
 
 We *could* do that, but currently the general mindset of the Reagent community really advocates putting all the state in one place, and avoid local state, which is harder to keep in sync.
 
 So instead, our global `state` atom is going to host a collection into which we'll store phone details whenever we need them. You should think of it as a local view of your database.
 
 ```clojure
-(def state "Reagent atom that holds our global application state." 
+(defonce state
   (rg/atom {:phones []
             :search ""
             :order-prop :name
             
-            :phone-by-id {} ;; the keys of this map will be phone ids, and the value detail data
+            :phone-by-id {}
             
             :navigation {:page :phones ;; can be any one of #{:phones :phone}
-                         :param {}}
+                         :params {}}
             }))
 ```
 
@@ -103,7 +103,7 @@ Let's write the function to load the phone details, nothing new here:
             :response-format :json, :keywords? true}))
 ```
 
-When does this function get called? We could call it as a side-effect of our `phone-page` function, but this is far from ideal, since a renderer function may be called a lot of times. In the next step, we'll introduce *stateful components*, which notably lend themselves to have an initialisation phase. 
+When does this function get called? We could call it as a side-effect of our `<phone-page>` function, but this is far from ideal, since a rendering function may be called a lot of times. In the next step, we'll introduce *stateful components*, which notably lend themselves to have an initialisation phase. 
 
 It is a possibility, but an interesting alternative is to simply watch page changes in the state and load the data accordingly. We'll just use `clojure.core/add-watch` on our navigational state:
 
@@ -128,24 +128,33 @@ Now let's actually write the view for this phone page:
 
 ```clojure
 (declare ;; here we declare our components to define their in an order that feels natural.  
-  top-cpnt 
-    phones-list-page
+  <top-cpnt>
+    <phones-list-page>
       ;; ...
-    phone-page
-      phone-detail-cpnt
-        phone-spec-cpnt
+    <phone-page>
+      <phone-detail-cpnt>
+        <phone-spec-cpnt>
         checkmark)
 
 ;; ...
 
-(defn phone-page [phone-id]
+(defn <phone-item> "An phone item component"
+  [{:keys [name snippet id imageUrl] :as phone}]
+  (let [phone-page-href (str "#/phones/" id)]
+    [:li {:class "thumbnail"}
+     [:a.thumb {:href phone-page-href} [:img {:src imageUrl}]]
+     [:a {:href phone-page-href} name]
+     [:p snippet]]))
+
+
+(defn <phone-page> [phone-id]
   (let [phone-cursor (rg/cursor state [:phone-by-id phone-id])
         phone @phone-cursor]
     (cond 
-      phone [phone-detail-cpnt phone] 
+      phone [<phone-detail-cpnt> phone] 
       :not-loaded-yet [:div])))
 
-(defn phone-detail-cpnt [phone]
+(defn <phone-detail-cpnt> [phone]
   (let [{:keys [images name description availability additionalFeatures]
          {:keys [ram flash]} :storage
          {:keys [type talkTime standbyTime]} :battery
@@ -163,32 +172,32 @@ Now let's actually write the view for this phone page:
 
      [:ul.phone-thumbs
       (for [img images]
-        [:li [:img {:src img}]])]
+        ^{:key img} [:li [:img {:src img}]])]
      
      [:ul.specs
-      [phone-spec-cpnt "Availability and Networks" [(cons "Availability" availability)]]
-      [phone-spec-cpnt "Battery" [["Type" type] ["Talk Time" talkTime] ["Standby time (max)" standbyTime]]]
-      [phone-spec-cpnt "Storage and Memory" [["RAM" ram] ["Internal Storage" flash]]]
-      [phone-spec-cpnt "Connectivity" [["Network Support" cell] ["WiFi" wifi] ["Bluetooth" bluetooth] ["Infrared" (checkmark infrared)] ["GPS" (checkmark gps)]]]
-      [phone-spec-cpnt "Android" [["OS Version" os] ["UI" ui]]]
-      [phone-spec-cpnt "Size and Weight" [(cons "Dimensions" dimensions) ["Weight" weight]]]
-      [phone-spec-cpnt "Display" [["Screen size" screenSize] ["Screen resolution" screenResolution] ["Touch screen" (checkmark touchScreen)]]]
-      [phone-spec-cpnt "Hardware" [["CPU" cpu] ["USB" usb] ["Audio / headphone jack" audioJack] ["FM Radio" (checkmark fmRadio)] ["Accelerometer" (checkmark accelerometer)]]]
-      [phone-spec-cpnt "Camera" [["Primary" primary] ["Features" (str/join ", " features)]]]
+      [<phone-spec-cpnt> "Availability and Networks" [(cons "Availability" availability)]]
+      [<phone-spec-cpnt> "Battery" [["Type" type] ["Talk Time" talkTime] ["Standby time (max)" standbyTime]]]
+      [<phone-spec-cpnt> "Storage and Memory" [["RAM" ram] ["Internal Storage" flash]]]
+      [<phone-spec-cpnt> "Connectivity" [["Network Support" cell] ["WiFi" wifi] ["Bluetooth" bluetooth] ["Infrared" (checkmark infrared)] ["GPS" (checkmark gps)]]]
+      [<phone-spec-cpnt> "Android" [["OS Version" os] ["UI" ui]]]
+      [<phone-spec-cpnt> "Size and Weight" [(cons "Dimensions" dimensions) ["Weight" weight]]]
+      [<phone-spec-cpnt> "Display" [["Screen size" screenSize] ["Screen resolution" screenResolution] ["Touch screen" (checkmark touchScreen)]]]
+      [<phone-spec-cpnt> "Hardware" [["CPU" cpu] ["USB" usb] ["Audio / headphone jack" audioJack] ["FM Radio" (checkmark fmRadio)] ["Accelerometer" (checkmark accelerometer)]]]
+      [<phone-spec-cpnt> "Camera" [["Primary" primary] ["Features" (str/join ", " features)]]]
       [:li
        [:span "Additional Features"]
        [:dd additionalFeatures]]
       ]
      ]))
 
-(defn phone-spec-cpnt [title kvs]
+(defn <phone-spec-cpnt> [title kvs]
   [:li
    [:span title]
    [:dl (->> kvs (mapcat (fn [[t & ds]]
-                           [[:dt t] (for [d ds][:dd d])]
+                           [^{:key t} [:dt t] (for [d ds] ^{:key d} [:dd d])]
                            )))]])
 
 (defn checkmark [input] (if input \u2713 \u2718))
 ```
 
-Here we have a `phone-detail-cpnt` component that accepts a phone data structure and returns the view for it, wrapped by a `phone-page` component that controls whether the phone has yet been loaded. `phone-spec-component` helps us keep the code concise by factoring out some of the DOM.
+Here we have a `<phone-detail-cpnt>` component that accepts a phone data structure and returns the view for it, wrapped by a `<phone-page>` component that controls whether the phone has yet been loaded. `<phone-spec-component>` helps us keep the code concise by factoring out some of the DOM.
