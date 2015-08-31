@@ -9,7 +9,7 @@ Our HTTP server serves the list of phones in JSON format at the path `/phones/ph
 As a first change, our atom states now starts with an empty vector of phones : 
 
 ```clojure
-(def state "Reagent atom that holds our global application state." 
+(defonce state
   (rg/atom {:phones []
             :search ""
             :order-prop :name
