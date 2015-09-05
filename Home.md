@@ -4,6 +4,8 @@ _I'm completely renovating this tutorial. The wiki is not quite finished yet. I'
 
 In this tutorial, we'll be building a web app in [ClojureScript](https://github.com/clojure/clojurescript) using mainly [Reagent](https://reagent-project.github.io/), which is a ClojureScript wrapper for Facebook's [React](http://facebook.github.io/react/) library.
 
+This tutorial was modeled after the official (and quite good) [Phonecat Tutorial](https://docs.angularjs.org/tutorial) for AngularJS.
+
 ## Prerequisites
 
 This tutorial assumes:
