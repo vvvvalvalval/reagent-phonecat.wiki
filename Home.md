@@ -1,6 +1,8 @@
 ## WIP
 
-I'm completely renovating this tutorial. The wiki is not quite finished yet. I'll make an announcement when it's ready.
+_I'm completely renovating this tutorial. The wiki is not quite finished yet. I'll make an announcement when it's ready._
+
+In this tutorial, we'll be building a web app in [ClojureScript](https://github.com/clojure/clojurescript) using mainly [Reagent](https://reagent-project.github.io/), which is a ClojureScript wrapper for Facebook's [React](http://facebook.github.io/react/) library.
 
 ## Prerequisites
 
