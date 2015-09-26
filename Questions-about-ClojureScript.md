@@ -7,6 +7,7 @@ WIP, contributions welcome.
 [Language features and semantics](#language-features-and-semantics)
 
 * [Why on Earth would immutable collections be better than regular collections?](#why-on-earth-would-immutable-collections-be-better-than-regular-collections)
+* [... but how do I change anything?](#-but-how-do-i-change-anything-)
 * [What value do macros bring?](#what-value-do-macros-bring)
 * [… but I heard macros are bad practice, yielding code that is hard to reason about. Why use a language that supports them?](#-but-i-heard-macros-are-bad-practice-yielding-code-that-is-hard-to-reason-about-why-use-a-language-that-supports-them)
 * [I'll never get used to the syntax!](#ill-never-get-used-to-the-syntax)
@@ -91,7 +92,7 @@ Finally, even without considering the benefits of value-based programming, you'l
 
 Fear not: you won't have to use monads. ClojureScript acknowledges the need for mutable state, and provides a *reference type*, the atom, to manage it. Here's an example : 
 
-JavaScript: 
+**JavaScript:**
 ```javascript
 // declaring the state
 var state = {
@@ -106,7 +107,7 @@ state.count = state.count + 1;
 
 ```
 
-ClojureScript:
+**ClojureScript:**
 ```clojure
 ;; declaring the state
 (def state (atom {:count 0}))
@@ -117,7 +118,7 @@ ClojureScript:
 (swap! state #(update % :count inc))
 ```
 
-ClojureScript atoms are superior to JavaScript variables in the same way that JavaScript functions are superior to, say, Java methods: because they're first class. They can be passed to functions, referenced by data structures, and abstractions can be built atop them. In addition, atoms can be observed.
+ClojureScript atoms are superior to JavaScript variables in the same way that JavaScript functions are superior to, say, Java methods: because they're first-class. They can be passed to functions, referenced by data structures, and abstractions can be built atop them. In addition, atoms can be observed.
 
 You'll find that you use much fewer ClojureScript atoms that you did JavaScript variables. The combination of atoms and immutable data structures allows you to manage your state in a few key places, instead of having it strewn all over your programs.
 
