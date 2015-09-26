@@ -201,12 +201,12 @@ Yes, for example many ClojureScript developers use libraries like React or d3.
 ### How does ClojureScript compare to the newer ECMAScript versions?
 > ES2015, ES7, etc. bring a lot of expressiveness to JavaScript (arrows, generators, destructuring, ...) while addressing several of its shortcomings and deficiencies (modules, block scope, ...). Does this not make languages like ClojureScript pointless?
 
-Comparing programming languages by listing their features is a dangerous exercise, but let's do it anyway. The following table lists recent ECMAScript features and their ClojureScript equivalent.
+Comparing programming languages by listing their features is a dangerous exercise, but let's do it anyway. Most of the syntax enhancements newer ECMAScript versions bring, Clojure provides. The following table lists recent ECMAScript features and their ClojureScript equivalent.
 
 ECMAScript | ClojureScript
 ---|---
 Arrows | Clojure functions are already quite concise, and expression-based (compare `(fn [x y] (+ x y))` to `function (x, y){return x + y;}`). In addition, their is an even more lightweight function syntax (`#(+ %1 %2)`).
-Classes | ClojureScript is not class-based by design; use data types and protocols to get the good parts of Object-Orientation.
+Classes | ClojureScript is not class-based [by design](http://clojure.org/datatypes#toc5); use data types and protocols to get the good parts of Object-Orientation.
 Template Strings | ClojureScript strings are multi-line, and the absence of commas  makes using the `str` function for concatenation very natural; you can also use C-style format from the Google Closure library.
 Destructuring | Available, also supports nesting and function parameters.
 Default and rest arguments | Fully supported
