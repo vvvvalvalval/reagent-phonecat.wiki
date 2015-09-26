@@ -86,6 +86,41 @@ More deeply, there are strong reasons to believe that values are a much more nat
 
 Finally, even without considering the benefits of value-based programming, you'll find that ClojureScript's collections are just very powerful and pleasant to use, thanks to a very complete standard library.
 
+### ... but how do I change anything ?
+> Since data structures are immutable, and locals are not variable, how to I make a program that evolves over time ?
+
+Fear not: you won't have to use monads. ClojureScript acknowledges the need for mutable state, and provides a *reference type*, the atom, to manage it. Here's an example : 
+
+JavaScript: 
+```javascript
+// declaring the state
+var state = {
+  count: 0
+};
+
+// ...
+
+// updating the state :
+
+state.count = state.count + 1;
+
+```
+
+ClojureScript:
+```clojure
+;; declaring the state
+(def state (atom {:count 0}))
+
+;; ...
+
+;; updating the state
+(swap! state #(update % :count inc))
+```
+
+ClojureScript atoms are superior to JavaScript variables in the same way that JavaScript functions are superior to, say, Java methods: because they're first class. They can be passed to functions, referenced by data structures, and abstractions can be built atop them. In addition, atoms can be observed.
+
+You'll find that you use much fewer ClojureScript atoms that you did JavaScript variables. The combination of atoms and immutable data structures allows you to manage your state in a few key places, instead of having it strewn all over your programs.
+
 ### What value do macros bring?
 A lot of people define macros as an easy way to customize the first steps of compilation. This is the kind of definition you understand only once you’ve used macros, so let’s explain it differently.
 
