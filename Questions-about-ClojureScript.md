@@ -201,6 +201,26 @@ Yes, for example many ClojureScript developers use libraries like React or d3.
 ### How does ClojureScript compare to the newer ECMAScript versions?
 > ES2015, ES7, etc. bring a lot of expressiveness to JavaScript (arrows, generators, destructuring, ...) while addressing several of its shortcomings and deficiencies (modules, block scope, ...). Does this not make languages like ClojureScript pointless?
 
+Comparing programming languages by listing their features is a dangerous exercise, but let's do it anyway. The following table lists recent ECMAScript features and their ClojureScript equivalent.
+
+ECMAScript | ClojureScript
+---|---
+Arrows | Clojure functions are already quite concise, and expression-based (compare `(fn [x y] (+ x y))` to `function (x, y){return x + y;}`). In addition, their is an even more lightweight function syntax (`#(+ %1 %2)`).
+Classes | ClojureScript is not class-based by design; use data types and protocols to get the good parts of Object-Orientation.
+Template Strings | ClojureScript strings are multi-line, and the absence of commas  makes using the `str` function for concatenation very natural; you can also use C-style format from the Google Closure library.
+Destructuring | Available, also supports nesting and function parameters.
+Default and rest arguments | Fully supported
+Let and const | these are the exact semantics of ClojureScript's `let`.
+Iterators and For..Of | Seq abstraction, which is implemented by all default collections.
+Generators | Lazy seqs
+Sets and Maps | part of the standard library (as persistent data structures), allow for arbitrary keys.
+Proxies | Not relevant
+Symbols | By design, ClojureScript is against information hiding, so no private members. Keywords can be namespaced, reducing the potential for conflict in map keys. Protocols let you extend the behaviour of existing data types without new visible members.
+Math + Number + String + Object APIs | Similar functionality in both the standard library and the Google Closure library.
+Number literals | there are literals for any base, with special syntax for octal and hexadecimal (and of course decimal)
+Promises | Available via libraries
+Reflect API | Not relevant
+Tail Calls | partially supported via the explicit `recur` construct.
 **TBD.**
 
 
