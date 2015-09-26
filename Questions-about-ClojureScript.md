@@ -221,7 +221,6 @@ Number literals | there are literals for any base, with special syntax for octal
 Promises | Available via libraries
 Reflect API | Not relevant
 Tail Calls | partially supported via the explicit `recur` construct.
-**TBD.**
 
 
 ## Ecosystem
