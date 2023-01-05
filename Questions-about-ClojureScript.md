@@ -88,7 +88,7 @@ More deeply, there are strong reasons to believe that values are a much more nat
 Finally, even without considering the benefits of value-based programming, you'll find that ClojureScript's collections are just very powerful and pleasant to use, thanks to a very complete standard library.
 
 ### ... but how do I change anything ?
-> Since data structures are immutable, and locals are not variable, how to I make a program that evolves over time ?
+> Since data structures are immutable, and locals are not variable, how do I make a program that evolves over time?
 
 Fear not: you won't have to use monads. ClojureScript acknowledges the need for mutable state, and provides a *reference type*, the atom, to manage it. Here's an example : 
 
